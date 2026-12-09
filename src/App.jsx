@@ -1,40 +1,25 @@
 import { Routes, Route } from "react-router-dom";
-import { Contact } from "./component";
+import { Contact, Navbar, Footer } from "./component";
 import Home from "./component/Home.jsx";
-import { useEffect, useState } from "react";
-import Aos from "aos";
-import "aos/dist/aos.css";
-
-import { createContext } from "react";
 
 function App() {
-	const themeContext = createContext("null");
-
-	const [theme, setTheme] = useState("dark");
-	function toggle() {
-		setTheme(theme === "dark" ? "light" : "dark");
-	}
-
-	useEffect(() => {
-		Aos.init({ duration: 2000 });
-	});
 	return (
-		<themeContext.Provider>
-			<div id={theme}>
-				{/* */}
-				<Routes>
-					<Route
-						path='/'
-						element={<Home />}
-					/>
-					<Route
-						path='/contact'
-						exact
-						element={<Contact />}
-					/>
-				</Routes>
-			</div>
-		</themeContext.Provider>
+		<Routes>
+			<Route path="/" element={<Home />} />
+			<Route
+				path="/contact"
+				element={
+					<div className="min-h-screen bg-[#070B14] text-slate-100 flex flex-col">
+						<Navbar />
+						<div className="flex-1">
+							<Contact standalone />
+						</div>
+						<Footer />
+					</div>
+				}
+			/>
+			<Route path="*" element={<Home />} />
+		</Routes>
 	);
 }
 

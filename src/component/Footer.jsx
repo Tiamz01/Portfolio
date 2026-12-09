@@ -1,46 +1,84 @@
 import React from "react";
-import { Link } from "react-router-dom";
-import Button from "../utils/Button.jsx";
-import Socials from "../utils/Socials.jsx";
+import { Globe } from "lucide-react";
+import { FaGithub, FaLinkedinIn } from "react-icons/fa";
+import HashLink from "../utils/HashLink";
+import BrandLogo from "./BrandLogo";
+import { COMPANY_INFO } from "../data/companyData";
 
 const Footer = () => {
+	const year = new Date().getFullYear();
+
 	return (
-		<section data-aos='fade-left'>
-			<div className='mt-5 p-2 lg:p-0'>
-				<div>
-					<h1
-						className='text-2xl text-bold ml-6 mb-[3rem] text-slate-200 xsm:text-xl'
-						data-aos='fade-right'
-					>
-						Contact.
-					</h1>
-					<div className='mt-10 ml-6 mb-[3rem]'>
-						<h1 className='text-3xl lg:text-3xl sm:text-xl text-bold text-slate-200 xsm:text-lg'>
-							LET&apos;S WORK
-						</h1>
-						<h1 className='text-6xl md:text-6xl lg:text-6xl sm:text-4xl text-bold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-purple-500 xsm:text-3xl'>
-							TOGETHER
-						</h1>
-						<div className='mt-5'>
-							<Button />
-						</div>
-						<div className='mt-10'>
-							<Socials size={10} />
+		<footer className="border-t border-slate-800 bg-[#060911]">
+			<div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+				<div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
+					<div className="flex items-start gap-3">
+						<BrandLogo className="h-10 w-10 shrink-0" />
+						<div>
+							<div className="text-base font-bold text-white">{COMPANY_INFO.legalName}</div>
+							<p className="mt-1 text-xs text-slate-400">{COMPANY_INFO.address}</p>
+							<p className="mt-0.5 text-xs text-slate-400">
+								{COMPANY_INFO.phone} • {COMPANY_INFO.division}
+							</p>
 						</div>
 					</div>
+
+					<div className="flex flex-wrap items-center gap-5 text-xs font-medium text-slate-400">
+						<HashLink to="/#solutions" smooth className="hover:text-cyan-300">
+							Solutions
+						</HashLink>
+						<HashLink to="/#works" smooth className="hover:text-cyan-300">
+							Projects
+						</HashLink>
+						<HashLink to="/#logistics-blueprint" smooth className="hover:text-cyan-300">
+							Logistics Blueprint
+						</HashLink>
+						<HashLink to="/#about-me" smooth className="hover:text-cyan-300">
+							About
+						</HashLink>
+					</div>
+
+					<div className="flex items-center gap-3">
+						<a
+							href={COMPANY_INFO.socials.ranbeo}
+							target="_blank"
+							rel="noreferrer"
+							title="Ranbeo Platform"
+							className="rounded-lg border border-slate-800 bg-slate-900 p-2 text-slate-300 hover:border-cyan-500/40 hover:text-cyan-300 transition-colors"
+						>
+							<Globe className="h-4 w-4" />
+						</a>
+						<a
+							href={COMPANY_INFO.socials.linkedin}
+							target="_blank"
+							rel="noreferrer"
+							title="LinkedIn"
+							className="rounded-lg border border-slate-800 bg-slate-900 p-2 text-slate-300 hover:border-cyan-500/40 hover:text-cyan-300 transition-colors"
+						>
+							<FaLinkedinIn className="h-4 w-4" />
+						</a>
+						<a
+							href={COMPANY_INFO.socials.github}
+							target="_blank"
+							rel="noreferrer"
+							title="GitHub"
+							className="rounded-lg border border-slate-800 bg-slate-900 p-2 text-slate-300 hover:border-cyan-500/40 hover:text-cyan-300 transition-colors"
+						>
+							<FaGithub className="h-4 w-4" />
+						</a>
+					</div>
+				</div>
+
+				<div className="mt-8 border-t border-slate-800/80 pt-6 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between text-xs text-slate-500">
+					<span>
+						&copy; {year} {COMPANY_INFO.legalName}. All rights reserved.
+					</span>
+					<span>
+						Technical Lead: {COMPANY_INFO.leadName} ({COMPANY_INFO.leadTitle})
+					</span>
 				</div>
 			</div>
-
-			<h1 className='text-sm text-bold mt-2 lg:mt-10 p-2 lg:p-0 text-slate-300 ml-6'>
-				Made With ❤ by{" "}
-				<Link
-					to=''
-					className='underline underline-offset-3 text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-purple-500'
-				>
-					Ismail Tiamiyu [Tiamz]
-				</Link>
-			</h1>
-		</section>
+		</footer>
 	);
 };
 

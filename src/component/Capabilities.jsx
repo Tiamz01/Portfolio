@@ -1,0 +1,102 @@
+import React from "react";
+import { motion } from "framer-motion";
+import { Code2, Globe2, ShoppingBag, Handshake, Check } from "lucide-react";
+import { ENTERPRISE_SERVICES } from "../data/companyData";
+
+const PILLAR_ICONS = {
+	"digital-tech": Code2,
+	"sourcing-procurement": Globe2,
+	"ecommerce-ranbeo": ShoppingBag,
+	"commercial-ventures": Handshake,
+};
+
+const ACCENT_STYLES = {
+	cyan: {
+		badge: "text-cyan-300",
+		iconWrap: "border-cyan-500/30 bg-cyan-500/10 text-cyan-300",
+		hover: "hover:border-cyan-500/45",
+	},
+	amber: {
+		badge: "text-amber-300",
+		iconWrap: "border-amber-500/30 bg-amber-500/10 text-amber-300",
+		hover: "hover:border-amber-500/45",
+	},
+	emerald: {
+		badge: "text-emerald-300",
+		iconWrap: "border-emerald-500/30 bg-emerald-500/10 text-emerald-300",
+		hover: "hover:border-emerald-500/45",
+	},
+	indigo: {
+		badge: "text-indigo-300",
+		iconWrap: "border-indigo-500/30 bg-indigo-500/10 text-indigo-300",
+		hover: "hover:border-indigo-500/45",
+	},
+};
+
+const Capabilities = () => {
+	return (
+		<section id="solutions" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+			<motion.div
+				className="max-w-3xl"
+				initial={{ opacity: 0, y: 20 }}
+				whileInView={{ opacity: 1, y: 0 }}
+				viewport={{ once: true, amount: "some" }}
+				transition={{ duration: 0.5 }}
+			>
+				<p className="text-xs font-mono uppercase tracking-widest text-amber-300">
+					Enterprise Services &amp; Commercial Scope
+				</p>
+				<h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+					Technology, Global Sourcing, Ranbeo E-Commerce &amp; Commercial Partnerships
+				</h2>
+				<p className="mt-4 text-base text-slate-400">
+					Noqtre Horizon Enterprises Limited bridges software and data engineering with real-world
+					supply chain execution—supporting enterprise clients, trade partners, and scalable
+					commercial ventures.
+				</p>
+			</motion.div>
+
+			<div className="mt-12 grid gap-6 md:grid-cols-2">
+				{ENTERPRISE_SERVICES.map((service, index) => {
+					const Icon = PILLAR_ICONS[service.id] || Code2;
+					const style = ACCENT_STYLES[service.accent] || ACCENT_STYLES.cyan;
+
+					return (
+						<motion.div
+							key={service.id}
+							initial={{ opacity: 0, y: 22 }}
+							whileInView={{ opacity: 1, y: 0 }}
+							viewport={{ once: true, amount: "some" }}
+							transition={{ duration: 0.45, delay: index * 0.08 }}
+							whileHover={{ y: -4 }}
+							className={`glass-panel rounded-2xl p-6 sm:p-7 transition-all duration-300 ${style.hover}`}
+						>
+							<div className="flex items-center justify-between gap-4">
+								<span className={`text-[11px] font-mono uppercase tracking-wider ${style.badge}`}>
+									{service.badge}
+								</span>
+								<div className={`rounded-xl border p-2.5 ${style.iconWrap}`}>
+									<Icon className="h-5 w-5" />
+								</div>
+							</div>
+
+							<h3 className="mt-4 text-xl font-bold text-white">{service.title}</h3>
+							<p className="mt-2.5 text-sm leading-relaxed text-slate-300">{service.summary}</p>
+
+							<ul className="mt-5 space-y-2 border-t border-slate-800/80 pt-4">
+								{service.deliverables.map((item) => (
+									<li key={item} className="flex items-start gap-2 text-xs text-slate-300 sm:text-sm">
+										<Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+										<span>{item}</span>
+									</li>
+								))}
+							</ul>
+						</motion.div>
+					);
+				})}
+			</div>
+		</section>
+	);
+};
+
+export default Capabilities;

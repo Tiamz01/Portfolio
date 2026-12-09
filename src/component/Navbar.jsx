@@ -1,59 +1,121 @@
 import React, { useState } from "react";
-import { FaAngleDown, FaAngleUp, FaMoon } from "react-icons/fa";
-
+import { Menu, X, ArrowUpRight, FileText } from "lucide-react";
 import { Link } from "react-router-dom";
-import { HashLink } from "react-router-hash-link";
+import HashLink from "../utils/HashLink";
+import BrandLogo from "./BrandLogo";
+import { COMPANY_INFO } from "../data/companyData";
+
+const NAV_ITEMS = [
+	{ label: "Solutions", to: "/#solutions" },
+	{ label: "Projects", to: "/#works" },
+	{ label: "Logistics Blueprint", to: "/#logistics-blueprint" },
+	{ label: "Tech Stack", to: "/#stack" },
+	{ label: "About", to: "/#about-me" },
+];
 
 const Navbar = () => {
-	const [toggle, setToggle] = useState(false);
-
-	const openMenu = () => {
-		setToggle(!toggle);
-	};
-	const closeMenu = () => {
-		setToggle(false);
-	};
+	const [mobileOpen, setMobileOpen] = useState(false);
 
 	return (
-		<div className='w-full h-[7rem] relative'>
-			<div className={`flex justify-between items-center px-[2rem] pt-[2rem] relative`}>
-				<HashLink to='#home'>
-					<h2 className='text-3xl font-poppins md:text-2xl tiamz'>Tiamz.</h2>
+		<header className="sticky top-0 z-50 w-full border-b border-slate-800/80 bg-[#070B14]/85 backdrop-blur-xl">
+			<div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+				<HashLink
+					to="/#home"
+					smooth
+					className="flex items-center gap-3 group"
+					onClick={() => setMobileOpen(false)}
+				>
+					<BrandLogo className="h-10 w-10 shrink-0" />
+					<div className="leading-tight">
+						<span className="block text-base font-bold tracking-tight text-white group-hover:text-cyan-300 transition-colors">
+							{COMPANY_INFO.shortName}
+						</span>
+						<span className="block text-[11px] font-mono uppercase tracking-wider text-slate-400">
+							Enterprises Limited
+						</span>
+					</div>
 				</HashLink>
 
-				<div className='flex items-center gap-7 -ml-[55rem]'>
-					<button name='Open' onClick={openMenu} className={"w-[7rem] h-[3rem] bg-gradient-to-r from-indigo-500/30 to-purple-500/30 rounded-lg text-white font-poppins font-medium leading-3 relative shadow xsm:text-base shadow-indigo-500/30 md:w-[5.5rem] md:h-[2rem] backdrop-blur-sm border border-indigo-500/20 hover:from-indigo-600/40 hover:to-purple-600/40 transition-all duration-300"}>
-						{toggle ? "Close" : "Menu"} {toggle ? <FaAngleUp className='absolute top-[1rem] left-[5rem] md:left-[4.2rem] md:top-2' /> : <FaAngleDown className='absolute top-[1rem] left-[5rem] md:left-[4.2rem] md:top-2' />}
-					</button>
+				<nav className="hidden lg:flex items-center gap-7" aria-label="Primary Navigation">
+					{NAV_ITEMS.map((item) => (
+						<HashLink
+							key={item.label}
+							to={item.to}
+							smooth
+							className="text-sm font-medium text-slate-300 hover:text-cyan-300 transition-colors"
+						>
+							{item.label}
+						</HashLink>
+					))}
+				</nav>
 
-					{/* <div className=''>
-						<FaMoon />
-					</div> */}
+				<div className="hidden lg:flex items-center gap-3">
+					<a
+						href="/Data_Resume.pdf"
+						target="_blank"
+						rel="noreferrer"
+						className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900/70 px-3.5 py-2 text-xs font-semibold text-slate-200 hover:border-slate-500 hover:text-white transition-all"
+					>
+						<FileText className="h-3.5 w-3.5 text-cyan-400" />
+						Lead Profile
+					</a>
+					<HashLink
+						to="/#contact-section"
+						smooth
+						className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-cyan-500 to-indigo-600 px-4 py-2 text-xs font-semibold text-white shadow-lg shadow-cyan-500/20 hover:from-cyan-400 hover:to-indigo-500 transition-all"
+					>
+						Start a Project
+						<ArrowUpRight className="h-3.5 w-3.5" />
+					</HashLink>
 				</div>
+
+				<button
+					type="button"
+					onClick={() => setMobileOpen((prev) => !prev)}
+					aria-label={mobileOpen ? "Close menu" : "Open menu"}
+					className="inline-flex items-center justify-center rounded-lg border border-slate-800 bg-slate-900/80 p-2 text-slate-200 hover:border-slate-700 lg:hidden"
+				>
+					{mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+				</button>
 			</div>
-			{toggle && (
-				<ul className='w-[14rem] h-[16rem] px-2 font-poppins flex items-center flex-col justify-center gap-4 bg-gradient-to-r from-indigo-900/80 to-purple-900/80 text-center absolute right-10 top-[6rem] rounded-2xl shadow-lg shadow-indigo-500/30 opacity-1 md:w-[10rem] md:h-[12rem] md:text-[1rem] z-30 fadeInUp backdrop-blur-sm border border-indigo-500/30'>
-					<li className='menuItem' onClick={closeMenu}>
-						<HashLink to='#works' smooth className='text-white'>
-							Portfolio
-						</HashLink>
-					</li>
-					<li className='menuItem' onClick={closeMenu}>
-						<HashLink to='#about-me' smooth className='text-white'>
-							About
-						</HashLink>
-					</li>
-					<li className='menuItem' onClick={closeMenu}>
-						<Link to='./Data_Resume.pdf' download='Tiamz Resume' target='_blank' rel='noreferrer' className='text-white'>
-							Resume
-						</Link>
-					</li>
-					<li className='menuItem' onClick={closeMenu}>
-						<Link to='/contact' className='text-white'>Contact</Link>
-					</li>
-				</ul>
+
+			{mobileOpen && (
+				<div className="border-t border-slate-800 bg-[#0A101F] px-4 py-4 lg:hidden">
+					<nav className="flex flex-col gap-3">
+						{NAV_ITEMS.map((item) => (
+							<HashLink
+								key={item.label}
+								to={item.to}
+								smooth
+								onClick={() => setMobileOpen(false)}
+								className="rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-slate-800/70 hover:text-cyan-300"
+							>
+								{item.label}
+							</HashLink>
+						))}
+						<div className="mt-2 flex flex-col gap-2 border-t border-slate-800 pt-3">
+							<a
+								href="/Data_Resume.pdf"
+								target="_blank"
+								rel="noreferrer"
+								className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-700 px-4 py-2.5 text-sm font-semibold text-slate-200"
+							>
+								<FileText className="h-4 w-4 text-cyan-400" />
+								Technical Lead Profile (PDF)
+							</a>
+							<Link
+								to="/contact"
+								onClick={() => setMobileOpen(false)}
+								className="inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-cyan-500 to-indigo-600 px-4 py-2.5 text-sm font-semibold text-white"
+							>
+								Start a Project
+								<ArrowUpRight className="h-4 w-4" />
+							</Link>
+						</div>
+					</nav>
+				</div>
 			)}
-		</div>
+		</header>
 	);
 };
 

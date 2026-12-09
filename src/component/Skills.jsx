@@ -1,35 +1,53 @@
 import React from "react";
-
-import { FaCss3, FaDatabase, FaFileExcel, FaHtml5, FaJsSquare, FaPython } from "react-icons/fa";
-import Title from "../utils/Title";
+import { motion } from "framer-motion";
+import { TECH_STACK } from "../data/companyData";
 
 const Skills = () => {
 	return (
-		<div className='mt-7' data-aos='fade-up'>
-			<div className='header text-white'>
-				<Title title="Skills" />
+		<section id="stack" className="border-t border-slate-800/80 bg-[#090E1A]">
+			<div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+				<motion.div
+					initial={{ opacity: 0, y: 18 }}
+					whileInView={{ opacity: 1, y: 0 }}
+					viewport={{ once: true, amount: "some" }}
+					transition={{ duration: 0.45 }}
+					className="max-w-2xl"
+				>
+					<p className="text-xs font-mono uppercase tracking-widest text-cyan-400">
+						Engineering &amp; Trade Stack
+					</p>
+					<h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+						Battle-Tested Technologies Across Web, APIs, ML &amp; Trade Ops
+					</h2>
+				</motion.div>
+
+				<div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+					{TECH_STACK.map((category, idx) => (
+						<motion.div
+							key={category.group}
+							initial={{ opacity: 0, y: 20 }}
+							whileInView={{ opacity: 1, y: 0 }}
+							viewport={{ once: true, amount: "some" }}
+							transition={{ duration: 0.4, delay: idx * 0.08 }}
+							whileHover={{ y: -4 }}
+							className="rounded-2xl border border-slate-800 bg-[#0D1426] p-6 hover:border-cyan-500/40 transition-colors"
+						>
+							<h3 className="text-sm font-bold text-white">{category.group}</h3>
+							<div className="mt-4 flex flex-wrap gap-2">
+								{category.items.map((item) => (
+									<span
+										key={item}
+										className="rounded-lg border border-slate-700/80 bg-slate-900/90 px-2.5 py-1 text-xs font-mono text-slate-300"
+									>
+										{item}
+									</span>
+								))}
+							</div>
+						</motion.div>
+					))}
+				</div>
 			</div>
-			<div className='flex flex-row items-center justify-center gap-[8rem] lg:gap-[7rem] lg:px-5 md:gap-[4rem] sm:gap-6 xsm:gap-3 md:px-5 sm:text-5xl text-slate-200 text-7xl w-full h-auto bg-gradient-to-r from-indigo-900/30 to-purple-900/30 py-8 rounded-2xl backdrop-blur-sm border border-indigo-500/20 hover:from-indigo-800/40 hover:to-purple-800/40 transition-all duration-500'>
-				<div className='transform hover:scale-110 transition-transform duration-300'>
-					<FaHtml5 className='text-orange-500 drop-shadow-[0_0_5px_rgba(249,115,22,0.5)]' />
-				</div>
-				<div className='transform hover:scale-110 transition-transform duration-300'>
-					<FaCss3 className='text-blue-500 drop-shadow-[0_0_5px_rgba(59,130,246,0.5)]' />
-				</div>
-				<div className='transform hover:scale-110 transition-transform duration-300'>
-					<FaJsSquare className='text-yellow-400 drop-shadow-[0_0_5px_rgba(234,179,8,0.5)]' />
-				</div>
-				<div className='transform hover:scale-110 transition-transform duration-300'>
-					<FaPython className='text-blue-600 drop-shadow-[0_0_5px_rgba(37,99,235,0.5)]' />
-				</div>
-				<div className='transform hover:scale-110 transition-transform duration-300'>
-					<FaFileExcel className='text-green-600 drop-shadow-[0_0_5px_rgba(22,163,74,0.5)]' />
-				</div>
-				<div className='transform hover:scale-110 transition-transform duration-300'>
-					<FaDatabase className='text-gray-400 drop-shadow-[0_0_5px_rgba(156,163,175,0.5)]' />
-				</div>
-			</div>
-		</div>
+		</section>
 	);
 };
 
