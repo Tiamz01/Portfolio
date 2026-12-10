@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import Navbar from "./Navbar";
 import Portfolio from "./Portfolio";
 import Footer from "./Footer";
+import ScrollReveal from "../utils/ScrollReveal";
 
 const ProjectsPage = () => {
 	useEffect(() => {
@@ -23,13 +24,15 @@ const ProjectsPage = () => {
 							<ArrowLeft className="h-4 w-4" />
 							Back to Home
 						</Link>
-						<h1 className="mt-4 text-3xl font-extrabold tracking-tight text-[#0B1736] dark:text-white sm:text-4xl">
-							Noqtre Horizon Project &amp; Solutions Archive
-						</h1>
-						<p className="mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-400 sm:text-base">
-							Browse all handled systems across flagship commerce platforms, sales &amp; inventory
-							management, applied ML &amp; geospatial analytics, and partner-network deliveries.
-						</p>
+						<ScrollReveal>
+							<h1 className="mt-4 text-3xl font-extrabold tracking-tight text-[#0B1736] dark:text-white sm:text-4xl">
+								Noqtre Horizon Project &amp; Solutions Archive
+							</h1>
+							<p className="mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-400 sm:text-base">
+								Browse all handled systems across flagship commerce platforms, sales &amp; inventory
+								management, applied ML &amp; geospatial analytics, and partner-network deliveries.
+							</p>
+						</ScrollReveal>
 					</div>
 				</div>
 

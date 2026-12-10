@@ -3,6 +3,9 @@ import emailjs from "@emailjs/browser";
 import { Send, CheckCircle2, AlertTriangle, MapPin, Phone, Mail, ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
 import { COMPANY_INFO } from "../data/companyData";
+import TiltCard from "../utils/TiltCard";
+import MagneticButton from "../utils/MagneticButton";
+import ScrollReveal from "../utils/ScrollReveal";
 
 const Contact = ({ standalone = false }) => {
 	const formRef = useRef(null);
@@ -57,7 +60,7 @@ const Contact = ({ standalone = false }) => {
 				)}
 
 				<div className="grid gap-10 lg:grid-cols-12 lg:items-start">
-					<div className="lg:col-span-5">
+					<ScrollReveal className="lg:col-span-5">
 						<p className="text-xs font-mono uppercase tracking-widest text-sky-700 dark:text-cyan-400">
 							Start an Engagement
 						</p>
@@ -70,52 +73,54 @@ const Contact = ({ standalone = false }) => {
 							Horizon, our team is ready to connect.
 						</p>
 
-						<div className="mt-8 space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#0D1426]">
-							<div className="flex items-start gap-3">
-								<MapPin className="mt-0.5 h-5 w-5 shrink-0 text-sky-600 dark:text-cyan-400" />
-								<div>
-									<div className="text-xs font-mono uppercase text-slate-500 dark:text-slate-400">
-										Headquarters
+						<TiltCard maxTilt={5} className="mt-8">
+							<div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#0D1426]">
+								<div className="flex items-start gap-3">
+									<MapPin className="mt-0.5 h-5 w-5 shrink-0 text-sky-600 dark:text-cyan-400" />
+									<div>
+										<div className="text-xs font-mono uppercase text-slate-500 dark:text-slate-400">
+											Headquarters
+										</div>
+										<div className="mt-0.5 text-sm text-slate-800 dark:text-slate-200">
+											{COMPANY_INFO.address}
+										</div>
 									</div>
-									<div className="mt-0.5 text-sm text-slate-800 dark:text-slate-200">
-										{COMPANY_INFO.address}
+								</div>
+
+								<div className="flex items-start gap-3">
+									<Phone className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+									<div>
+										<div className="text-xs font-mono uppercase text-slate-500 dark:text-slate-400">
+											Direct Phone
+										</div>
+										<a
+											href="tel:+2348148579864"
+											className="mt-0.5 block text-sm font-medium text-slate-800 hover:text-sky-700 dark:text-slate-200 dark:hover:text-cyan-300"
+										>
+											{COMPANY_INFO.phone}
+										</a>
+									</div>
+								</div>
+
+								<div className="flex items-start gap-3">
+									<Mail className="mt-0.5 h-5 w-5 shrink-0 text-amber-600 dark:text-indigo-400" />
+									<div>
+										<div className="text-xs font-mono uppercase text-slate-500 dark:text-slate-400">
+											Business Email
+										</div>
+										<a
+											href={`mailto:${COMPANY_INFO.email}`}
+											className="mt-0.5 block text-sm font-medium text-slate-800 hover:text-sky-700 dark:text-slate-200 dark:hover:text-cyan-300"
+										>
+											{COMPANY_INFO.email}
+										</a>
 									</div>
 								</div>
 							</div>
+						</TiltCard>
+					</ScrollReveal>
 
-							<div className="flex items-start gap-3">
-								<Phone className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400" />
-								<div>
-									<div className="text-xs font-mono uppercase text-slate-500 dark:text-slate-400">
-										Direct Phone
-									</div>
-									<a
-										href="tel:+2348148579864"
-										className="mt-0.5 block text-sm font-medium text-slate-800 hover:text-sky-700 dark:text-slate-200 dark:hover:text-cyan-300"
-									>
-										{COMPANY_INFO.phone}
-									</a>
-								</div>
-							</div>
-
-							<div className="flex items-start gap-3">
-								<Mail className="mt-0.5 h-5 w-5 shrink-0 text-amber-600 dark:text-indigo-400" />
-								<div>
-									<div className="text-xs font-mono uppercase text-slate-500 dark:text-slate-400">
-										Business Email
-									</div>
-									<a
-										href={`mailto:${COMPANY_INFO.email}`}
-										className="mt-0.5 block text-sm font-medium text-slate-800 hover:text-sky-700 dark:text-slate-200 dark:hover:text-cyan-300"
-									>
-										{COMPANY_INFO.email}
-									</a>
-								</div>
-							</div>
-						</div>
-					</div>
-
-					<div className="lg:col-span-7">
+					<ScrollReveal delay={0.08} className="lg:col-span-7">
 						<form
 							ref={formRef}
 							onSubmit={handleSubmit}
@@ -239,16 +244,18 @@ const Contact = ({ standalone = false }) => {
 								</div>
 							)}
 
-							<button
-								type="submit"
-								disabled={status.state === "sending"}
-								className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#0B1736] px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-slate-900/15 hover:bg-[#142759] disabled:opacity-60 dark:bg-gradient-to-r dark:from-cyan-500 dark:to-indigo-600 dark:shadow-cyan-500/20 transition-all sm:w-auto"
-							>
-								{status.state === "sending" ? "Sending Inquiry..." : "Send Inquiry"}
-								<Send className="h-4 w-4 text-amber-400 dark:text-white" />
-							</button>
+							<MagneticButton>
+								<button
+									type="submit"
+									disabled={status.state === "sending"}
+									className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#0B1736] px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-slate-900/15 hover:bg-[#142759] disabled:opacity-60 dark:bg-gradient-to-r dark:from-cyan-500 dark:to-indigo-600 dark:shadow-cyan-500/20 transition-all sm:w-auto"
+								>
+									{status.state === "sending" ? "Sending Inquiry..." : "Send Inquiry"}
+									<Send className="h-4 w-4 text-amber-400 dark:text-white" />
+								</button>
+							</MagneticButton>
 						</form>
-					</div>
+					</ScrollReveal>
 				</div>
 			</div>
 		</section>

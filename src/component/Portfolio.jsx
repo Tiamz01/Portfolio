@@ -6,6 +6,9 @@ import { Link } from "react-router-dom";
 import { PROJECTS, PROJECT_CATEGORIES } from "../data/companyData";
 import ProjectVisual from "./ProjectVisual";
 import ProjectModal from "./ProjectModal";
+import TiltCard from "../utils/TiltCard";
+import MagneticButton from "../utils/MagneticButton";
+import ScrollReveal from "../utils/ScrollReveal";
 
 const Portfolio = ({ previewOnly = false }) => {
 	const [activeCategory, setActiveCategory] = useState("All");
@@ -22,13 +25,7 @@ const Portfolio = ({ previewOnly = false }) => {
 	return (
 		<section id="works" className="border-t border-slate-200 bg-slate-50 dark:border-slate-800/80 dark:bg-[#090E1A]">
 			<div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-				<motion.div
-					initial={{ opacity: 0, y: 18 }}
-					whileInView={{ opacity: 1, y: 0 }}
-					viewport={{ once: true, amount: "some" }}
-					transition={{ duration: 0.45 }}
-					className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between"
-				>
+				<ScrollReveal className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
 					<div className="max-w-2xl">
 						<p className="text-xs font-mono uppercase tracking-widest text-sky-700 dark:text-cyan-400">
 							{previewOnly ? "Featured Case Studies" : "Complete Project Directory"}
@@ -73,117 +70,124 @@ const Portfolio = ({ previewOnly = false }) => {
 							})}
 						</div>
 					)}
-				</motion.div>
+				</ScrollReveal>
 
 				<motion.div layout className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
 					<AnimatePresence mode="popLayout">
 						{displayedProjects.map((project, index) => (
-							<motion.article
+							<motion.div
 								layout
 								key={project.id}
 								initial={{ opacity: 0, y: 20, scale: 0.98 }}
 								animate={{ opacity: 1, y: 0, scale: 1 }}
 								exit={{ opacity: 0, scale: 0.96 }}
 								transition={{ duration: 0.35, delay: Math.min(index * 0.04, 0.24) }}
-								whileHover={{ y: -5 }}
-								className={`group flex flex-col overflow-hidden rounded-2xl border bg-white shadow-sm transition-all duration-300 hover:shadow-xl hover:border-sky-300 dark:bg-[#0D1426] dark:hover:border-cyan-500/50 ${
-									project.featured
-										? "border-amber-300 shadow-amber-900/5 dark:border-amber-400/35 dark:shadow-amber-950/20"
-										: "border-slate-200 dark:border-slate-800/90"
-								}`}
+								className="h-full"
 							>
-								<div onClick={() => setSelectedProject(project)} className="cursor-pointer">
-									<ProjectVisual project={project} heightClass="h-52" />
-								</div>
-
-								<div className="flex flex-1 flex-col p-6">
-									<div className="flex items-center justify-between gap-2">
-										<span className="text-[11px] font-mono uppercase tracking-wider text-sky-700 dark:text-cyan-300">
-											{project.badge}
-										</span>
-										{project.featured && (
-											<span className="rounded bg-amber-50 border border-amber-200 px-2 py-0.5 text-[10px] font-mono text-amber-800 dark:bg-amber-500/15 dark:border-amber-400/35 dark:text-amber-300">
-												Featured
-											</span>
-										)}
-									</div>
-
-									<h3
-										onClick={() => setSelectedProject(project)}
-										className="mt-2.5 cursor-pointer text-lg font-bold text-[#0B1736] group-hover:text-sky-700 dark:text-white dark:group-hover:text-cyan-300 transition-colors"
+								<TiltCard maxTilt={6} className="h-full">
+									<article
+										className={`group flex h-full flex-col overflow-hidden rounded-2xl border bg-white shadow-sm transition-all duration-300 hover:shadow-xl hover:border-sky-300 dark:bg-[#0D1426] dark:hover:border-cyan-500/50 ${
+											project.featured
+												? "border-amber-300 shadow-amber-900/5 dark:border-amber-400/35 dark:shadow-amber-950/20"
+												: "border-slate-200 dark:border-slate-800/90"
+										}`}
 									>
-										{project.title}
-									</h3>
-
-									<p className="mt-2.5 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-										{project.summary}
-									</p>
-
-									<div className="mt-4 flex flex-wrap gap-1.5">
-										{project.metrics.map((metric) => (
-											<span
-												key={metric}
-												className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-mono text-slate-700 dark:border-slate-700/80 dark:bg-slate-900/90 dark:text-slate-200"
-											>
-												{metric}
-											</span>
-										))}
-									</div>
-
-									<div className="mt-5 flex items-center justify-between gap-3 border-t border-slate-200/80 pt-4 dark:border-slate-800/80">
-										<button
-											type="button"
-											onClick={() => setSelectedProject(project)}
-											className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-700 hover:text-sky-900 dark:text-cyan-300 dark:hover:text-cyan-200"
-										>
-											<FileSearch className="h-3.5 w-3.5" />
-											Project Brief
-											<ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-										</button>
-
-										<div className="flex items-center gap-2.5">
-											{project.liveUrl && (
-												<a
-													href={project.liveUrl}
-													target="_blank"
-													rel="noreferrer"
-													title="Open live deployment"
-													className="rounded-lg border border-slate-200 bg-slate-50 p-1.5 text-slate-600 hover:border-sky-300 hover:text-sky-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-cyan-500/50 dark:hover:text-cyan-300 transition-colors"
-												>
-													<ExternalLink className="h-4 w-4" />
-												</a>
-											)}
-											{project.repoUrl && (
-												<a
-													href={project.repoUrl}
-													target="_blank"
-													rel="noreferrer"
-													title="View source on GitHub"
-													className="rounded-lg border border-slate-200 bg-slate-50 p-1.5 text-slate-600 hover:border-sky-300 hover:text-sky-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-cyan-500/50 dark:hover:text-cyan-300 transition-colors"
-												>
-													<FaGithub className="h-4 w-4" />
-												</a>
-											)}
+										<div onClick={() => setSelectedProject(project)} className="cursor-pointer">
+											<ProjectVisual project={project} heightClass="h-52" />
 										</div>
-									</div>
-								</div>
-							</motion.article>
+
+										<div className="flex flex-1 flex-col p-6">
+											<div className="flex items-center justify-between gap-2">
+												<span className="text-[11px] font-mono uppercase tracking-wider text-sky-700 dark:text-cyan-300">
+													{project.badge}
+												</span>
+												{project.featured && (
+													<span className="rounded bg-amber-50 border border-amber-200 px-2 py-0.5 text-[10px] font-mono text-amber-800 dark:bg-amber-500/15 dark:border-amber-400/35 dark:text-amber-300">
+														Featured
+													</span>
+												)}
+											</div>
+
+											<h3
+												onClick={() => setSelectedProject(project)}
+												className="mt-2.5 cursor-pointer text-lg font-bold text-[#0B1736] group-hover:text-sky-700 dark:text-white dark:group-hover:text-cyan-300 transition-colors"
+											>
+												{project.title}
+											</h3>
+
+											<p className="mt-2.5 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+												{project.summary}
+											</p>
+
+											<div className="mt-4 flex flex-wrap gap-1.5">
+												{project.metrics.map((metric) => (
+													<span
+														key={metric}
+														className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-mono text-slate-700 dark:border-slate-700/80 dark:bg-slate-900/90 dark:text-slate-200"
+													>
+														{metric}
+													</span>
+												))}
+											</div>
+
+											<div className="mt-5 flex items-center justify-between gap-3 border-t border-slate-200/80 pt-4 dark:border-slate-800/80">
+												<button
+													type="button"
+													onClick={() => setSelectedProject(project)}
+													className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-700 hover:text-sky-900 dark:text-cyan-300 dark:hover:text-cyan-200"
+												>
+													<FileSearch className="h-3.5 w-3.5" />
+													Project Brief
+													<ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+												</button>
+
+												<div className="flex items-center gap-2.5">
+													{project.liveUrl && (
+														<a
+															href={project.liveUrl}
+															target="_blank"
+															rel="noreferrer"
+															title="Open live deployment"
+															className="rounded-lg border border-slate-200 bg-slate-50 p-1.5 text-slate-600 hover:border-sky-300 hover:text-sky-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-cyan-500/50 dark:hover:text-cyan-300 transition-colors"
+														>
+															<ExternalLink className="h-4 w-4" />
+														</a>
+													)}
+													{project.repoUrl && (
+														<a
+															href={project.repoUrl}
+															target="_blank"
+															rel="noreferrer"
+															title="View source on GitHub"
+															className="rounded-lg border border-slate-200 bg-slate-50 p-1.5 text-slate-600 hover:border-sky-300 hover:text-sky-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-cyan-500/50 dark:hover:text-cyan-300 transition-colors"
+														>
+															<FaGithub className="h-4 w-4" />
+														</a>
+													)}
+												</div>
+											</div>
+										</div>
+									</article>
+								</TiltCard>
+							</motion.div>
 						))}
 					</AnimatePresence>
 				</motion.div>
 
 				{previewOnly && (
 					<div className="mt-12 flex justify-center">
-						<Link
-							to="/projects"
-							className="group inline-flex items-center gap-3 rounded-2xl bg-[#0B1736] px-7 py-4 text-sm font-semibold text-white shadow-lg shadow-slate-900/15 hover:bg-[#142759] dark:bg-gradient-to-r dark:from-cyan-500 dark:to-indigo-600 dark:shadow-cyan-500/20 transition-all hover:-translate-y-0.5"
-						>
-							<span>See More Projects</span>
-							<span className="rounded-full bg-amber-400 px-2.5 py-0.5 text-xs font-mono font-bold text-slate-950">
-								All {PROJECTS.length}
-							</span>
-							<ArrowRight className="h-4 w-4 text-amber-400 dark:text-white transition-transform group-hover:translate-x-1" />
-						</Link>
+						<MagneticButton>
+							<Link
+								to="/projects"
+								className="group inline-flex items-center gap-3 rounded-2xl bg-[#0B1736] px-7 py-4 text-sm font-semibold text-white shadow-lg shadow-slate-900/15 hover:bg-[#142759] dark:bg-gradient-to-r dark:from-cyan-500 dark:to-indigo-600 dark:shadow-cyan-500/20 transition-all"
+							>
+								<span>See More Projects</span>
+								<span className="rounded-full bg-amber-400 px-2.5 py-0.5 text-xs font-mono font-bold text-slate-950">
+									All {PROJECTS.length}
+								</span>
+								<ArrowRight className="h-4 w-4 text-amber-400 dark:text-white transition-transform group-hover:translate-x-1" />
+							</Link>
+						</MagneticButton>
 					</div>
 				)}
 			</div>

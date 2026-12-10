@@ -1,19 +1,14 @@
 import React from "react";
-import { motion } from "framer-motion";
 import { Building2 } from "lucide-react";
 import { CLIENTS } from "../data/companyData";
+import TiltCard from "../utils/TiltCard";
+import ScrollReveal from "../utils/ScrollReveal";
 
 const ClientsTrust = () => {
 	return (
 		<section id="clients" className="border-b border-slate-200 bg-white dark:border-slate-800/80 dark:bg-[#080D1A]">
 			<div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-				<motion.div
-					initial={{ opacity: 0, y: 16 }}
-					whileInView={{ opacity: 1, y: 0 }}
-					viewport={{ once: true, amount: "some" }}
-					transition={{ duration: 0.45 }}
-					className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between"
-				>
+				<ScrollReveal className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
 					<div>
 						<div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-amber-700 dark:text-amber-300">
 							<Building2 className="h-3.5 w-3.5" />
@@ -27,34 +22,34 @@ const ClientsTrust = () => {
 						Delivering software systems, sales management, financial intelligence, and commercial
 						platforms across sectors.
 					</p>
-				</motion.div>
+				</ScrollReveal>
 
 				<div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
 					{CLIENTS.map((client, idx) => (
-						<motion.div
-							key={client.name}
-							initial={{ opacity: 0, y: 16 }}
-							whileInView={{ opacity: 1, y: 0 }}
-							viewport={{ once: true, amount: "some" }}
-							transition={{ duration: 0.35, delay: idx * 0.06 }}
-							whileHover={{ y: -3 }}
-							className="glass-panel rounded-2xl p-5 hover:border-amber-400/60 transition-all"
-						>
-							<div className="flex items-center gap-3.5">
-								<div
-									className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border font-mono text-sm font-bold ${client.accent}`}
-								>
-									{client.initials}
+						<ScrollReveal key={client.name} delay={idx * 0.06}>
+							<TiltCard maxTilt={7} className="h-full">
+								<div className="glass-panel rounded-2xl p-5 hover:border-amber-400/60 transition-all h-full">
+									<div className="flex items-center gap-3.5">
+										<div
+											className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border font-mono text-sm font-bold ${client.accent}`}
+										>
+											{client.initials}
+										</div>
+										<div>
+											<h3 className="text-base font-bold text-slate-900 dark:text-white">
+												{client.name}
+											</h3>
+											<p className="text-xs font-mono text-slate-500 dark:text-slate-400">
+												{client.sector}
+											</p>
+										</div>
+									</div>
+									<p className="mt-3.5 border-t border-slate-200/80 pt-3 text-xs text-slate-600 dark:border-slate-800/80 dark:text-slate-300">
+										{client.engagement}
+									</p>
 								</div>
-								<div>
-									<h3 className="text-base font-bold text-slate-900 dark:text-white">{client.name}</h3>
-									<p className="text-xs font-mono text-slate-500 dark:text-slate-400">{client.sector}</p>
-								</div>
-							</div>
-							<p className="mt-3.5 border-t border-slate-200/80 pt-3 text-xs text-slate-600 dark:border-slate-800/80 dark:text-slate-300">
-								{client.engagement}
-							</p>
-						</motion.div>
+							</TiltCard>
+						</ScrollReveal>
 					))}
 				</div>
 			</div>

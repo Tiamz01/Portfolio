@@ -1,7 +1,8 @@
 import React from "react";
-import { motion } from "framer-motion";
 import { Code2, Globe2, ShoppingBag, Handshake, Check } from "lucide-react";
 import { ENTERPRISE_SERVICES } from "../data/companyData";
+import TiltCard from "../utils/TiltCard";
+import ScrollReveal from "../utils/ScrollReveal";
 
 const PILLAR_ICONS = {
 	"digital-tech": Code2,
@@ -41,13 +42,7 @@ const Capabilities = () => {
 	return (
 		<section id="solutions" className="bg-slate-50 dark:bg-[#070B14]">
 			<div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-				<motion.div
-					className="max-w-3xl"
-					initial={{ opacity: 0, y: 20 }}
-					whileInView={{ opacity: 1, y: 0 }}
-					viewport={{ once: true, amount: "some" }}
-					transition={{ duration: 0.5 }}
-				>
+				<ScrollReveal className="max-w-3xl">
 					<p className="text-xs font-mono uppercase tracking-widest text-amber-700 dark:text-amber-300">
 						Enterprise Services &amp; Commercial Scope
 					</p>
@@ -59,7 +54,7 @@ const Capabilities = () => {
 						supply chain execution—supporting enterprise clients, trade partners, and scalable
 						commercial ventures.
 					</p>
-				</motion.div>
+				</ScrollReveal>
 
 				<div className="mt-12 grid gap-6 md:grid-cols-2">
 					{ENTERPRISE_SERVICES.map((service, index) => {
@@ -67,43 +62,41 @@ const Capabilities = () => {
 						const style = ACCENT_STYLES[service.accent] || ACCENT_STYLES.cyan;
 
 						return (
-							<motion.div
-								key={service.id}
-								initial={{ opacity: 0, y: 22 }}
-								whileInView={{ opacity: 1, y: 0 }}
-								viewport={{ once: true, amount: "some" }}
-								transition={{ duration: 0.45, delay: index * 0.08 }}
-								whileHover={{ y: -4 }}
-								className={`glass-panel rounded-2xl p-6 sm:p-7 transition-all duration-300 ${style.hover}`}
-							>
-								<div className="flex items-center justify-between gap-4">
-									<span className={`text-[11px] font-mono uppercase tracking-wider ${style.badge}`}>
-										{service.badge}
-									</span>
-									<div className={`rounded-xl border p-2.5 ${style.iconWrap}`}>
-										<Icon className="h-5 w-5" />
+							<ScrollReveal key={service.id} delay={index * 0.08}>
+								<TiltCard maxTilt={5} className="h-full">
+									<div
+										className={`glass-panel rounded-2xl p-6 sm:p-7 transition-all duration-300 h-full ${style.hover}`}
+									>
+										<div className="flex items-center justify-between gap-4">
+											<span className={`text-[11px] font-mono uppercase tracking-wider ${style.badge}`}>
+												{service.badge}
+											</span>
+											<div className={`rounded-xl border p-2.5 ${style.iconWrap}`}>
+												<Icon className="h-5 w-5" />
+											</div>
+										</div>
+
+										<h3 className="mt-4 text-xl font-bold text-[#0B1736] dark:text-white">
+											{service.title}
+										</h3>
+										<p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+											{service.summary}
+										</p>
+
+										<ul className="mt-5 space-y-2 border-t border-slate-200/80 pt-4 dark:border-slate-800/80">
+											{service.deliverables.map((item) => (
+												<li
+													key={item}
+													className="flex items-start gap-2 text-xs text-slate-700 dark:text-slate-300 sm:text-sm"
+												>
+													<Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+													<span>{item}</span>
+												</li>
+											))}
+										</ul>
 									</div>
-								</div>
-
-								<h3 className="mt-4 text-xl font-bold text-[#0B1736] dark:text-white">
-									{service.title}
-								</h3>
-								<p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-									{service.summary}
-								</p>
-
-								<ul className="mt-5 space-y-2 border-t border-slate-200/80 pt-4 dark:border-slate-800/80">
-									{service.deliverables.map((item) => (
-										<li
-											key={item}
-											className="flex items-start gap-2 text-xs text-slate-700 dark:text-slate-300 sm:text-sm"
-										>
-											<Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
-											<span>{item}</span>
-										</li>
-									))}
-								</ul>
-							</motion.div>
+								</TiltCard>
+							</ScrollReveal>
 						);
 					})}
 				</div>

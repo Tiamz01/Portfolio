@@ -1,6 +1,7 @@
 import { Routes, Route } from "react-router-dom";
 import { Contact, Navbar, Footer, CompanyProfilePage, ProjectsPage } from "./component";
 import Home from "./component/Home.jsx";
+import BackToTop from "./component/BackToTop.jsx";
 import { ThemeProvider } from "./utils/ThemeContext.jsx";
 
 function App() {
@@ -24,6 +25,7 @@ function App() {
 				/>
 				<Route path="*" element={<Home />} />
 			</Routes>
+			<BackToTop />
 		</ThemeProvider>
 	);
 }

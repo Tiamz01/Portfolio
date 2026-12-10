@@ -22,6 +22,9 @@ export const COMPANY_INFO = {
 	legalName: "Noqtre Horizon Enterprises Limited",
 	shortName: "Noqtre Horizon",
 	RC: "8861689",
+	rcNumber: "8861689",
+	tin: "33562353-0001",
+	incorporatedDate: "25th September, 2025",
 	division: "Digital & Technology • Sourcing & Procurement • E-Commerce • Commercial Ventures",
 	tagline:
 		"Multi-Sector Enterprise Delivering Digital Solutions, Global Sourcing, E-Commerce & Strategic Commerce.",
@@ -247,8 +250,8 @@ export const COMPANY_PROFILE = {
 	],
 	governance: [
 		{
-			title: "Registered Nigerian Corporate Entity",
-			detail: "Incorporated and operating as Noqtre Horizon Enterprises Limited in Lagos State, Nigeria.",
+			title: "CAC Registered Corporate Entity (RC: 8861689)",
+			detail: "Incorporated 25 September 2025 under CAMA 2020 as Noqtre Horizon Enterprises Ltd (TIN: 33562353-0001).",
 		},
 		{
 			title: "Role-Based Access & Data Protection",

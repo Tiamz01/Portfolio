@@ -13,6 +13,8 @@ import {
 import HashLink from "../utils/HashLink";
 import { COMPANY_INFO, MARQUEE_CAPABILITIES } from "../data/companyData";
 import { useTheme } from "../utils/ThemeContext";
+import TiltCard from "../utils/TiltCard";
+import MagneticButton from "../utils/MagneticButton";
 
 const SPOTLIGHT_SYSTEMS = [
 	{
@@ -155,7 +157,6 @@ const Hero = () => {
 
 	return (
 		<section className="relative overflow-hidden border-b border-slate-200 bg-slate-50 dark:border-slate-800/80 dark:bg-[#060A14]">
-			{/* Video background + animated horizon fallback + theme-aware contrast veil */}
 			<div className="pointer-events-none absolute inset-0 overflow-hidden">
 				<video
 					autoPlay
@@ -196,7 +197,7 @@ const Hero = () => {
 							className="gold-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-mono uppercase tracking-wider text-amber-800 dark:text-amber-200 backdrop-blur-md"
 						>
 							<span className="h-2 w-2 rounded-full bg-amber-500 animate-pulse" />
-							{COMPANY_INFO.legalName}
+							{COMPANY_INFO.legalName} • RC: {COMPANY_INFO.rcNumber}
 						</motion.div>
 
 						<motion.h1
@@ -233,22 +234,27 @@ const Hero = () => {
 						</motion.div>
 
 						<motion.div variants={itemVariants} className="mt-9 flex flex-wrap items-center gap-4">
-							<HashLink
-								to="/#works"
-								smooth
-								className="group inline-flex items-center gap-2 rounded-xl bg-[#0B1736] px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-slate-900/20 hover:bg-[#142759] dark:bg-gradient-to-r dark:from-cyan-500 dark:via-sky-500 dark:to-indigo-600 dark:shadow-cyan-500/25 transition-all hover:-translate-y-0.5"
-							>
-								Explore Our Portfolio
-								<ArrowRight className="h-4 w-4 text-amber-400 dark:text-white transition-transform group-hover:translate-x-1" />
-							</HashLink>
-							<HashLink
-								to="/#vision"
-								smooth
-								className="inline-flex items-center gap-2 rounded-xl border border-amber-300 bg-white/90 px-6 py-3.5 text-sm font-semibold text-slate-900 shadow-sm backdrop-blur-md hover:border-amber-400 hover:bg-amber-50/70 dark:border-amber-400/40 dark:bg-slate-900/80 dark:text-amber-100 dark:hover:bg-slate-900 transition-all hover:-translate-y-0.5"
-							>
-								<Sparkles className="h-4 w-4 text-amber-500 dark:text-amber-400" />
-								Our Vision &amp; Clients
-							</HashLink>
+							<MagneticButton>
+								<HashLink
+									to="/#works"
+									smooth
+									className="group inline-flex items-center gap-2 rounded-xl bg-[#0B1736] px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-slate-900/20 hover:bg-[#142759] dark:bg-gradient-to-r dark:from-cyan-500 dark:via-sky-500 dark:to-indigo-600 dark:shadow-cyan-500/25 transition-all"
+								>
+									Explore Our Portfolio
+									<ArrowRight className="h-4 w-4 text-amber-400 dark:text-white transition-transform group-hover:translate-x-1" />
+								</HashLink>
+							</MagneticButton>
+
+							<MagneticButton>
+								<HashLink
+									to="/#about-me"
+									smooth
+									className="inline-flex items-center gap-2 rounded-xl border border-amber-300 bg-white/90 px-6 py-3.5 text-sm font-semibold text-slate-900 shadow-sm backdrop-blur-md hover:border-amber-400 hover:bg-amber-50/70 dark:border-amber-400/40 dark:bg-slate-900/80 dark:text-amber-100 dark:hover:bg-slate-900 transition-all"
+								>
+									<Sparkles className="h-4 w-4 text-amber-500 dark:text-amber-400" />
+									Company Profile &amp; CAC
+								</HashLink>
+							</MagneticButton>
 						</motion.div>
 					</motion.div>
 
@@ -258,66 +264,68 @@ const Hero = () => {
 						animate={{ opacity: 1, x: 0 }}
 						transition={{ duration: 0.65, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
 					>
-						<div className="glass-panel rounded-2xl p-5 sm:p-6">
-							<div className="flex items-center justify-between border-b border-slate-200 pb-4 dark:border-slate-800">
-								<div>
-									<p className="text-[11px] font-mono uppercase tracking-wider text-amber-700 dark:text-amber-300">
-										Flagship Systems &amp; Client Work
-									</p>
-									<h2 className="mt-1 text-lg font-bold text-[#0B1736] dark:text-white">
-										Delivered by Noqtre Horizon
-									</h2>
+						<TiltCard maxTilt={4}>
+							<div className="glass-panel rounded-2xl p-5 sm:p-6">
+								<div className="flex items-center justify-between border-b border-slate-200 pb-4 dark:border-slate-800">
+									<div>
+										<p className="text-[11px] font-mono uppercase tracking-wider text-amber-700 dark:text-amber-300">
+											Flagship Systems &amp; Client Work
+										</p>
+										<h2 className="mt-1 text-lg font-bold text-[#0B1736] dark:text-white">
+											Delivered by Noqtre Horizon
+										</h2>
+									</div>
+									<span className="rounded-md bg-emerald-50 border border-emerald-200 px-2.5 py-1 text-[11px] font-mono text-emerald-700 dark:bg-emerald-500/10 dark:border-emerald-500/30 dark:text-emerald-300">
+										Live &amp; Verified
+									</span>
 								</div>
-								<span className="rounded-md bg-emerald-50 border border-emerald-200 px-2.5 py-1 text-[11px] font-mono text-emerald-700 dark:bg-emerald-500/10 dark:border-emerald-500/30 dark:text-emerald-300">
-									Live &amp; Verified
-								</span>
-							</div>
 
-							<div className="mt-4 space-y-3">
-								{SPOTLIGHT_SYSTEMS.map((item, idx) => {
-									const Icon = item.icon;
-									return (
-										<motion.div
-											key={item.name}
-											initial={{ opacity: 0, y: 12 }}
-											animate={{ opacity: 1, y: 0 }}
-											transition={{ delay: 0.25 + idx * 0.08, duration: 0.4 }}
-											whileHover={{ x: 4 }}
-											className="rounded-xl border border-slate-200/90 bg-white/85 p-3.5 hover:border-sky-300 dark:border-slate-800/90 dark:bg-slate-900/70 dark:hover:border-cyan-500/40 transition-colors"
-										>
-											<div className="flex items-start justify-between gap-3">
-												<div className="flex items-center gap-2.5">
-													<div className={`rounded-lg border p-2 ${item.accent}`}>
-														<Icon className="h-4 w-4" />
+								<div className="mt-4 space-y-3">
+									{SPOTLIGHT_SYSTEMS.map((item, idx) => {
+										const Icon = item.icon;
+										return (
+											<TiltCard key={item.name} maxTilt={5}>
+												<motion.div
+													initial={{ opacity: 0, y: 12 }}
+													animate={{ opacity: 1, y: 0 }}
+													transition={{ delay: 0.25 + idx * 0.08, duration: 0.4 }}
+													className="rounded-xl border border-slate-200/90 bg-white/85 p-3.5 hover:border-sky-300 dark:border-slate-800/90 dark:bg-slate-900/70 dark:hover:border-cyan-500/40 transition-colors"
+												>
+													<div className="flex items-start justify-between gap-3">
+														<div className="flex items-center gap-2.5">
+															<div className={`rounded-lg border p-2 ${item.accent}`}>
+																<Icon className="h-4 w-4" />
+															</div>
+															<h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+																{item.name}
+															</h3>
+														</div>
+														{item.href ? (
+															<a
+																href={item.href}
+																target="_blank"
+																rel="noreferrer"
+																className="inline-flex shrink-0 items-center gap-1 rounded bg-slate-100 px-2 py-0.5 text-[10px] font-mono text-sky-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-cyan-300 dark:hover:bg-slate-700"
+															>
+																{item.tag}
+																<ExternalLink className="h-2.5 w-2.5" />
+															</a>
+														) : (
+															<span className="shrink-0 rounded bg-slate-100 px-2 py-0.5 text-[10px] font-mono text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+																{item.tag}
+															</span>
+														)}
 													</div>
-													<h3 className="text-sm font-semibold text-slate-900 dark:text-white">
-														{item.name}
-													</h3>
-												</div>
-												{item.href ? (
-													<a
-														href={item.href}
-														target="_blank"
-														rel="noreferrer"
-														className="inline-flex shrink-0 items-center gap-1 rounded bg-slate-100 px-2 py-0.5 text-[10px] font-mono text-sky-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-cyan-300 dark:hover:bg-slate-700"
-													>
-														{item.tag}
-														<ExternalLink className="h-2.5 w-2.5" />
-													</a>
-												) : (
-													<span className="shrink-0 rounded bg-slate-100 px-2 py-0.5 text-[10px] font-mono text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-														{item.tag}
-													</span>
-												)}
-											</div>
-											<p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-												{item.detail}
-											</p>
-										</motion.div>
-									);
-								})}
+													<p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+														{item.detail}
+													</p>
+												</motion.div>
+											</TiltCard>
+										);
+									})}
+								</div>
 							</div>
-						</div>
+						</TiltCard>
 					</motion.div>
 				</div>
 
@@ -328,20 +336,18 @@ const Hero = () => {
 					className="mt-14 grid grid-cols-2 gap-4 border-t border-slate-200/90 pt-8 sm:grid-cols-4 dark:border-slate-800/80"
 				>
 					{COMPANY_INFO.stats.map((stat) => (
-						<div
-							key={stat.label}
-							className="rounded-xl border border-slate-200 bg-white/90 px-4 py-3.5 shadow-sm dark:border-slate-800/80 dark:bg-slate-900/55 transition-colors"
-						>
-							<div className="text-lg font-bold text-[#0B1736] dark:text-white sm:text-xl">
-								{stat.value}
+						<TiltCard key={stat.label} maxTilt={6}>
+							<div className="rounded-xl border border-slate-200 bg-white/90 px-4 py-3.5 shadow-sm dark:border-slate-800/80 dark:bg-slate-900/55 transition-colors h-full">
+								<div className="text-lg font-bold text-[#0B1736] dark:text-white sm:text-xl">
+									{stat.value}
+								</div>
+								<div className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{stat.label}</div>
 							</div>
-							<div className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{stat.label}</div>
-						</div>
+						</TiltCard>
 					))}
 				</motion.div>
 			</div>
 
-			{/* Continuous capabilities & clients ticker */}
 			<div className="relative z-10 border-t border-slate-200 bg-[#0B1736] py-3 overflow-hidden dark:border-slate-800/80 dark:bg-slate-950/75">
 				<div className="animate-marquee gap-8 items-center">
 					{[...MARQUEE_CAPABILITIES, ...MARQUEE_CAPABILITIES].map((cap, index) => (
