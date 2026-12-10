@@ -5,7 +5,7 @@ import { CLIENTS } from "../data/companyData";
 
 const ClientsTrust = () => {
 	return (
-		<section id="clients" className="border-b border-slate-800/80 bg-[#080D1A]">
+		<section id="clients" className="border-b border-slate-200 bg-white dark:border-slate-800/80 dark:bg-[#080D1A]">
 			<div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
 				<motion.div
 					initial={{ opacity: 0, y: 16 }}
@@ -15,15 +15,15 @@ const ClientsTrust = () => {
 					className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between"
 				>
 					<div>
-						<div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-amber-300">
+						<div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-amber-700 dark:text-amber-300">
 							<Building2 className="h-3.5 w-3.5" />
 							Clients &amp; Organizations Served
 						</div>
-						<h2 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+						<h2 className="mt-2 text-2xl font-bold tracking-tight text-[#0B1736] dark:text-white sm:text-3xl">
 							Trusted by Growing Enterprises &amp; Public Initiatives
 						</h2>
 					</div>
-					<p className="max-w-md text-sm text-slate-400">
+					<p className="max-w-md text-sm text-slate-600 dark:text-slate-400">
 						Delivering software systems, sales management, financial intelligence, and commercial
 						platforms across sectors.
 					</p>
@@ -38,7 +38,7 @@ const ClientsTrust = () => {
 							viewport={{ once: true, amount: "some" }}
 							transition={{ duration: 0.35, delay: idx * 0.06 }}
 							whileHover={{ y: -3 }}
-							className="glass-panel rounded-2xl p-5 hover:border-amber-400/40 transition-all"
+							className="glass-panel rounded-2xl p-5 hover:border-amber-400/60 transition-all"
 						>
 							<div className="flex items-center gap-3.5">
 								<div
@@ -47,11 +47,11 @@ const ClientsTrust = () => {
 									{client.initials}
 								</div>
 								<div>
-									<h3 className="text-base font-bold text-white">{client.name}</h3>
-									<p className="text-xs font-mono text-slate-400">{client.sector}</p>
+									<h3 className="text-base font-bold text-slate-900 dark:text-white">{client.name}</h3>
+									<p className="text-xs font-mono text-slate-500 dark:text-slate-400">{client.sector}</p>
 								</div>
 							</div>
-							<p className="mt-3.5 border-t border-slate-800/80 pt-3 text-xs text-slate-300">
+							<p className="mt-3.5 border-t border-slate-200/80 pt-3 text-xs text-slate-600 dark:border-slate-800/80 dark:text-slate-300">
 								{client.engagement}
 							</p>
 						</motion.div>

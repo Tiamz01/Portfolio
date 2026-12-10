@@ -39,7 +39,7 @@ const Contact = ({ standalone = false }) => {
 	return (
 		<section
 			id="contact-section"
-			className={`border-t border-slate-800/80 bg-[#090E1A] ${
+			className={`border-t border-slate-200 bg-slate-50 dark:border-slate-800/80 dark:bg-[#090E1A] ${
 				standalone ? "min-h-screen flex items-center" : ""
 			}`}
 		>
@@ -48,7 +48,7 @@ const Contact = ({ standalone = false }) => {
 					<div className="mb-8">
 						<Link
 							to="/"
-							className="inline-flex items-center gap-2 text-sm font-medium text-cyan-300 hover:text-cyan-200"
+							className="inline-flex items-center gap-2 text-sm font-medium text-sky-700 hover:text-sky-900 dark:text-cyan-300 dark:hover:text-cyan-200"
 						>
 							<ArrowLeft className="h-4 w-4" />
 							Back to Noqtre Horizon Overview
@@ -58,34 +58,40 @@ const Contact = ({ standalone = false }) => {
 
 				<div className="grid gap-10 lg:grid-cols-12 lg:items-start">
 					<div className="lg:col-span-5">
-						<p className="text-xs font-mono uppercase tracking-widest text-cyan-400">
-							Start a Technical Engagement
+						<p className="text-xs font-mono uppercase tracking-widest text-sky-700 dark:text-cyan-400">
+							Start an Engagement
 						</p>
-						<h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-							Let&apos;s Architect Your System
+						<h2 className="mt-2 text-3xl font-bold tracking-tight text-[#0B1736] dark:text-white sm:text-4xl">
+							Let&apos;s Work Together
 						</h2>
-						<p className="mt-4 text-base leading-relaxed text-slate-300">
-							Whether you are building a logistics &amp; fleet management platform, a multi-branch
-							sales system, or an automated data/ML pipeline, we scope and deliver production software
-							built around your exact operational rules.
+						<p className="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-300">
+							Whether you need enterprise software, a sales or logistics management system, global
+							sourcing &amp; procurement, or want to explore a commercial partnership with Noqtre
+							Horizon, our team is ready to connect.
 						</p>
 
-						<div className="mt-8 space-y-4 rounded-2xl border border-slate-800 bg-[#0D1426] p-6">
+						<div className="mt-8 space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#0D1426]">
 							<div className="flex items-start gap-3">
-								<MapPin className="mt-0.5 h-5 w-5 shrink-0 text-cyan-400" />
+								<MapPin className="mt-0.5 h-5 w-5 shrink-0 text-sky-600 dark:text-cyan-400" />
 								<div>
-									<div className="text-xs font-mono uppercase text-slate-400">Headquarters</div>
-									<div className="mt-0.5 text-sm text-slate-200">{COMPANY_INFO.address}</div>
+									<div className="text-xs font-mono uppercase text-slate-500 dark:text-slate-400">
+										Headquarters
+									</div>
+									<div className="mt-0.5 text-sm text-slate-800 dark:text-slate-200">
+										{COMPANY_INFO.address}
+									</div>
 								</div>
 							</div>
 
 							<div className="flex items-start gap-3">
-								<Phone className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
+								<Phone className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400" />
 								<div>
-									<div className="text-xs font-mono uppercase text-slate-400">Direct Phone</div>
+									<div className="text-xs font-mono uppercase text-slate-500 dark:text-slate-400">
+										Direct Phone
+									</div>
 									<a
 										href="tel:+2348148579864"
-										className="mt-0.5 block text-sm font-medium text-slate-200 hover:text-cyan-300"
+										className="mt-0.5 block text-sm font-medium text-slate-800 hover:text-sky-700 dark:text-slate-200 dark:hover:text-cyan-300"
 									>
 										{COMPANY_INFO.phone}
 									</a>
@@ -93,12 +99,14 @@ const Contact = ({ standalone = false }) => {
 							</div>
 
 							<div className="flex items-start gap-3">
-								<Mail className="mt-0.5 h-5 w-5 shrink-0 text-indigo-400" />
+								<Mail className="mt-0.5 h-5 w-5 shrink-0 text-amber-600 dark:text-indigo-400" />
 								<div>
-									<div className="text-xs font-mono uppercase text-slate-400">Business Email</div>
+									<div className="text-xs font-mono uppercase text-slate-500 dark:text-slate-400">
+										Business Email
+									</div>
 									<a
 										href={`mailto:${COMPANY_INFO.email}`}
-										className="mt-0.5 block text-sm font-medium text-slate-200 hover:text-cyan-300"
+										className="mt-0.5 block text-sm font-medium text-slate-800 hover:text-sky-700 dark:text-slate-200 dark:hover:text-cyan-300"
 									>
 										{COMPANY_INFO.email}
 									</a>
@@ -115,7 +123,10 @@ const Contact = ({ standalone = false }) => {
 						>
 							<div className="grid gap-4 sm:grid-cols-2">
 								<div>
-									<label htmlFor="contact-name" className="block text-xs font-medium text-slate-300 mb-1.5">
+									<label
+										htmlFor="contact-name"
+										className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5"
+									>
 										Full Name *
 									</label>
 									<input
@@ -124,12 +135,15 @@ const Contact = ({ standalone = false }) => {
 										name="name"
 										required
 										placeholder="Your name"
-										className="w-full rounded-xl border border-slate-700 bg-slate-900/80 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none focus:border-cyan-400 transition-colors"
+										className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 placeholder-slate-400 outline-none focus:border-sky-500 dark:border-slate-700 dark:bg-slate-900/80 dark:text-white dark:placeholder-slate-500 dark:focus:border-cyan-400 transition-colors"
 									/>
 								</div>
 
 								<div>
-									<label htmlFor="contact-company" className="block text-xs font-medium text-slate-300 mb-1.5">
+									<label
+										htmlFor="contact-company"
+										className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5"
+									>
 										Company / Organization
 									</label>
 									<input
@@ -137,14 +151,17 @@ const Contact = ({ standalone = false }) => {
 										type="text"
 										name="company"
 										placeholder="Company name"
-										className="w-full rounded-xl border border-slate-700 bg-slate-900/80 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none focus:border-cyan-400 transition-colors"
+										className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 placeholder-slate-400 outline-none focus:border-sky-500 dark:border-slate-700 dark:bg-slate-900/80 dark:text-white dark:placeholder-slate-500 dark:focus:border-cyan-400 transition-colors"
 									/>
 								</div>
 							</div>
 
 							<div className="grid gap-4 sm:grid-cols-2">
 								<div>
-									<label htmlFor="contact-email" className="block text-xs font-medium text-slate-300 mb-1.5">
+									<label
+										htmlFor="contact-email"
+										className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5"
+									>
 										Work Email *
 									</label>
 									<input
@@ -153,29 +170,32 @@ const Contact = ({ standalone = false }) => {
 										name="email"
 										required
 										placeholder="name@company.com"
-										className="w-full rounded-xl border border-slate-700 bg-slate-900/80 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none focus:border-cyan-400 transition-colors"
+										className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 placeholder-slate-400 outline-none focus:border-sky-500 dark:border-slate-700 dark:bg-slate-900/80 dark:text-white dark:placeholder-slate-500 dark:focus:border-cyan-400 transition-colors"
 									/>
 								</div>
 
 								<div>
-									<label htmlFor="contact-subject" className="block text-xs font-medium text-slate-300 mb-1.5">
+									<label
+										htmlFor="contact-subject"
+										className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5"
+									>
 										Engagement / Opportunity Scope *
 									</label>
 									<select
 										id="contact-subject"
 										name="subject"
 										required
-										defaultValue="Logistics & Fleet Management System"
-										className="w-full rounded-xl border border-slate-700 bg-slate-900/80 px-4 py-3 text-sm text-white outline-none focus:border-cyan-400 transition-colors"
+										defaultValue="Digital & Technological Solutions"
+										className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none focus:border-sky-500 dark:border-slate-700 dark:bg-slate-900/80 dark:text-white dark:focus:border-cyan-400 transition-colors"
 									>
-										<option value="Logistics & Fleet Management System">
-											Logistics &amp; Fleet Management System
+										<option value="Digital & Technological Solutions">
+											Digital &amp; Technological Solutions
 										</option>
 										<option value="Sales, Inventory & Commerce Platform">
 											Sales, Inventory &amp; Commerce Platform
 										</option>
-										<option value="Data Engineering, BI & ML Analytics">
-											Data Engineering, BI &amp; ML Analytics
+										<option value="Logistics & Operations Software">
+											Logistics &amp; Operations Software
 										</option>
 										<option value="Sourcing & Procurement Partnership">
 											Sourcing &amp; Procurement Partnership
@@ -183,15 +203,16 @@ const Contact = ({ standalone = false }) => {
 										<option value="Ranbeo E-Commerce / Commercial Venture">
 											Ranbeo E-Commerce / Commercial Venture
 										</option>
-										<option value="Custom Enterprise Web / API System">
-											Custom Enterprise Web / API System
-										</option>
+										<option value="Data Analytics & AI Systems">Data Analytics &amp; AI Systems</option>
 									</select>
 								</div>
 							</div>
 
 							<div>
-								<label htmlFor="contact-message" className="block text-xs font-medium text-slate-300 mb-1.5">
+								<label
+									htmlFor="contact-message"
+									className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5"
+								>
 									Project Goals &amp; Key Requirements *
 								</label>
 								<textarea
@@ -199,21 +220,21 @@ const Contact = ({ standalone = false }) => {
 									name="message"
 									rows="5"
 									required
-									placeholder="Tell us about your operations, number of branches/vehicles, billing needs, or target timeline..."
-									className="w-full rounded-xl border border-slate-700 bg-slate-900/80 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none focus:border-cyan-400 transition-colors"
+									placeholder="Tell us about your project goals, business operations, procurement needs, or partnership idea..."
+									className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 placeholder-slate-400 outline-none focus:border-sky-500 dark:border-slate-700 dark:bg-slate-900/80 dark:text-white dark:placeholder-slate-500 dark:focus:border-cyan-400 transition-colors"
 								/>
 							</div>
 
 							{status.state === "success" && (
-								<div className="flex items-start gap-2.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-3.5 text-sm text-emerald-200">
-									<CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+								<div className="flex items-start gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50 p-3.5 text-sm text-emerald-800 dark:border-emerald-500/40 dark:bg-emerald-500/10 dark:text-emerald-200">
+									<CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
 									<span>{status.message}</span>
 								</div>
 							)}
 
 							{status.state === "error" && (
-								<div className="flex items-start gap-2.5 rounded-xl border border-amber-500/40 bg-amber-500/10 p-3.5 text-sm text-amber-200">
-									<AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
+								<div className="flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-sm text-amber-800 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-200">
+									<AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
 									<span>{status.message}</span>
 								</div>
 							)}
@@ -221,10 +242,10 @@ const Contact = ({ standalone = false }) => {
 							<button
 								type="submit"
 								disabled={status.state === "sending"}
-								className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-cyan-500/20 hover:from-cyan-400 hover:to-indigo-500 disabled:opacity-60 transition-all sm:w-auto"
+								className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#0B1736] px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-slate-900/15 hover:bg-[#142759] disabled:opacity-60 dark:bg-gradient-to-r dark:from-cyan-500 dark:to-indigo-600 dark:shadow-cyan-500/20 transition-all sm:w-auto"
 							>
-								{status.state === "sending" ? "Sending Inquiry..." : "Request Technical Scoping"}
-								<Send className="h-4 w-4" />
+								{status.state === "sending" ? "Sending Inquiry..." : "Send Inquiry"}
+								<Send className="h-4 w-4 text-amber-400 dark:text-white" />
 							</button>
 						</form>
 					</div>

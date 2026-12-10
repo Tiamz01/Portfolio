@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import HashLink from "../utils/HashLink";
 import { COMPANY_INFO, MARQUEE_CAPABILITIES } from "../data/companyData";
+import { useTheme } from "../utils/ThemeContext";
 
 const SPOTLIGHT_SYSTEMS = [
 	{
@@ -20,7 +21,8 @@ const SPOTLIGHT_SYSTEMS = [
 		tag: "Live Platform",
 		detail: "Cross-border B2B/B2C trade, escrow accounting & dynamic Air/Sea CBM engine.",
 		href: "https://ranbeo.com",
-		accent: "text-amber-300 border-amber-500/30 bg-amber-500/10",
+		accent:
+			"text-amber-700 border-amber-200 bg-amber-50 dark:text-amber-300 dark:border-amber-500/30 dark:bg-amber-500/10",
 	},
 	{
 		icon: BarChart3,
@@ -28,7 +30,8 @@ const SPOTLIGHT_SYSTEMS = [
 		tag: "Client Build",
 		detail: "Centralized sales orders, stock control, customer invoicing & executive reporting.",
 		href: null,
-		accent: "text-emerald-300 border-emerald-500/30 bg-emerald-500/10",
+		accent:
+			"text-emerald-700 border-emerald-200 bg-emerald-50 dark:text-emerald-300 dark:border-emerald-500/30 dark:bg-emerald-500/10",
 	},
 	{
 		icon: ShieldCheck,
@@ -36,7 +39,8 @@ const SPOTLIGHT_SYSTEMS = [
 		tag: "Live App",
 		detail: "Sub-85ms behavioral fraud scoring & step-up authorization layer.",
 		href: "https://atmcardsecuritylayer.streamlit.app/",
-		accent: "text-indigo-300 border-indigo-500/30 bg-indigo-500/10",
+		accent:
+			"text-indigo-700 border-indigo-200 bg-indigo-50 dark:text-indigo-300 dark:border-indigo-500/30 dark:bg-indigo-500/10",
 	},
 	{
 		icon: Truck,
@@ -44,7 +48,8 @@ const SPOTLIGHT_SYSTEMS = [
 		tag: "100m Grid",
 		detail: "Geospatial flood & road-corridor exposure intelligence across 20 Lagos LGAs.",
 		href: "https://github.com/Tiamz01/Lagos_flood_flood_risk_Assessment",
-		accent: "text-cyan-300 border-cyan-500/30 bg-cyan-500/10",
+		accent:
+			"text-sky-700 border-sky-200 bg-sky-50 dark:text-cyan-300 dark:border-cyan-500/30 dark:bg-cyan-500/10",
 	},
 ];
 
@@ -62,9 +67,9 @@ const itemVariants = {
 };
 
 /**
- * Lightweight canvas backdrop layered under the hero video so motion remains crisp on every device.
+ * Lightweight canvas backdrop layered with the hero video for crisp horizon motion in light and dark themes.
  */
-const HorizonCanvasFallback = () => {
+const HorizonCanvasFallback = ({ isDark }) => {
 	const canvasRef = useRef(null);
 
 	useEffect(() => {
@@ -110,7 +115,9 @@ const HorizonCanvasFallback = () => {
 					const dy = py - m.y * h;
 					const dist = Math.hypot(dx, dy);
 					if (dist < 190) {
-						ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - dist / 190) * 0.16})`;
+						ctx.strokeStyle = isDark
+							? `rgba(56, 189, 248, ${(1 - dist / 190) * 0.16})`
+							: `rgba(11, 23, 54, ${(1 - dist / 190) * 0.12})`;
 						ctx.lineWidth = 1;
 						ctx.beginPath();
 						ctx.moveTo(px, py);
@@ -119,9 +126,13 @@ const HorizonCanvasFallback = () => {
 					}
 				}
 
-				ctx.fillStyle = n.gold ? "rgba(251, 191, 36, 0.55)" : "rgba(56, 189, 248, 0.5)";
+				if (isDark) {
+					ctx.fillStyle = n.gold ? "rgba(251, 191, 36, 0.55)" : "rgba(56, 189, 248, 0.5)";
+				} else {
+					ctx.fillStyle = n.gold ? "rgba(217, 119, 6, 0.45)" : "rgba(11, 23, 54, 0.35)";
+				}
 				ctx.beginPath();
-				ctx.arc(px, py, 2.2, 0, Math.PI * 2);
+				ctx.arc(px, py, 2.3, 0, Math.PI * 2);
 				ctx.fill();
 			}
 
@@ -133,17 +144,19 @@ const HorizonCanvasFallback = () => {
 			window.cancelAnimationFrame(animId);
 			window.removeEventListener("resize", resize);
 		};
-	}, []);
+	}, [isDark]);
 
-	return <canvas ref={canvasRef} className="pointer-events-none absolute inset-0 h-full w-full opacity-55" />;
+	return <canvas ref={canvasRef} className="pointer-events-none absolute inset-0 h-full w-full opacity-75" />;
 };
 
 const Hero = () => {
+	const { theme } = useTheme();
+	const isDark = theme === "dark";
+
 	return (
-		<section className="relative overflow-hidden border-b border-slate-800/80 bg-[#060A14]">
-			{/* Video background + animated horizon fallback + contrast vignette */}
+		<section className="relative overflow-hidden border-b border-slate-200 bg-slate-50 dark:border-slate-800/80 dark:bg-[#060A14]">
+			{/* Video background + animated horizon fallback + theme-aware contrast veil */}
 			<div className="pointer-events-none absolute inset-0 overflow-hidden">
-				<HorizonCanvasFallback />
 				<video
 					autoPlay
 					muted
@@ -151,18 +164,26 @@ const Hero = () => {
 					playsInline
 					preload="auto"
 					aria-hidden="true"
-					className="h-full w-full object-cover opacity-50 mix-blend-screen"
+					className={`h-full w-full object-cover ${
+						isDark ? "opacity-25 invert" : "opacity-80"
+					}`}
 				>
 					<source src="/hero-bg.webm" type="video/webm" />
 				</video>
-				<div className="absolute inset-0 bg-gradient-to-b from-[#060A14]/75 via-[#060A14]/55 to-[#060A14]" />
-				<div className="absolute inset-0 bg-gradient-to-r from-[#060A14]/90 via-[#060A14]/60 to-transparent" />
+				<HorizonCanvasFallback isDark={isDark} />
+				<div
+					className={`absolute inset-0 ${
+						isDark
+							? "bg-gradient-to-b from-[#060A14]/75 via-[#060A14]/65 to-[#060A14]"
+							: "bg-gradient-to-b from-white/55 via-slate-50/45 to-slate-50"
+					}`}
+				/>
 			</div>
 
-			<div className="pointer-events-none absolute -top-28 left-1/5 h-96 w-96 rounded-full bg-cyan-500/15 blur-[130px] animate-float-slow" />
-			<div className="pointer-events-none absolute top-20 right-1/6 h-80 w-80 rounded-full bg-amber-500/12 blur-[120px] animate-float-slow" />
+			<div className="pointer-events-none absolute -top-28 left-1/5 h-96 w-96 rounded-full bg-sky-400/15 blur-[130px] animate-float-slow dark:bg-cyan-500/15" />
+			<div className="pointer-events-none absolute top-20 right-1/6 h-80 w-80 rounded-full bg-amber-400/15 blur-[120px] animate-float-slow" />
 
-			<div className="relative z-10 mx-auto max-w-7xl px-4 pt-16 pb-12 sm:px-6 sm:pt-20 sm:pb-16 lg:px-8">
+			<div className="relative z-10 mx-auto max-w-7xl px-4 pt-14 pb-12 sm:px-6 sm:pt-20 sm:pb-16 lg:px-8">
 				<div className="grid gap-12 lg:grid-cols-12 lg:items-center">
 					<motion.div
 						className="lg:col-span-7"
@@ -172,15 +193,15 @@ const Hero = () => {
 					>
 						<motion.div
 							variants={itemVariants}
-							className="gold-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-mono uppercase tracking-wider text-amber-200 backdrop-blur-md"
+							className="gold-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-mono uppercase tracking-wider text-amber-800 dark:text-amber-200 backdrop-blur-md"
 						>
-							<span className="h-2 w-2 rounded-full bg-amber-400 animate-pulse" />
+							<span className="h-2 w-2 rounded-full bg-amber-500 animate-pulse" />
 							{COMPANY_INFO.legalName}
 						</motion.div>
 
 						<motion.h1
 							variants={itemVariants}
-							className="mt-6 text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl leading-[1.06]"
+							className="mt-6 text-4xl font-extrabold tracking-tight text-[#0B1736] dark:text-white sm:text-5xl lg:text-6xl leading-[1.06]"
 						>
 							Building{" "}
 							<span className="gradient-headline">Digital Systems, Global Sourcing &amp; Commerce</span>{" "}
@@ -189,14 +210,14 @@ const Hero = () => {
 
 						<motion.p
 							variants={itemVariants}
-							className="mt-6 max-w-2xl text-base leading-relaxed text-slate-200 sm:text-lg"
+							className="mt-6 max-w-2xl text-base leading-relaxed text-slate-600 dark:text-slate-200 sm:text-lg"
 						>
 							{COMPANY_INFO.heroSummary}
 						</motion.p>
 
 						<motion.div
 							variants={itemVariants}
-							className="mt-6 grid gap-2.5 sm:grid-cols-2 max-w-xl text-sm text-slate-200"
+							className="mt-6 grid gap-2.5 sm:grid-cols-2 max-w-xl text-sm font-medium text-slate-700 dark:text-slate-200"
 						>
 							{[
 								"Digital & Technological Solutions",
@@ -205,7 +226,7 @@ const Hero = () => {
 								"Open to Commercial Opportunities",
 							].map((point) => (
 								<div key={point} className="flex items-center gap-2">
-									<CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />
+									<CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
 									<span>{point}</span>
 								</div>
 							))}
@@ -215,17 +236,17 @@ const Hero = () => {
 							<HashLink
 								to="/#works"
 								smooth
-								className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 via-sky-500 to-indigo-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-cyan-500/25 hover:shadow-cyan-400/40 transition-all hover:-translate-y-0.5"
+								className="group inline-flex items-center gap-2 rounded-xl bg-[#0B1736] px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-slate-900/20 hover:bg-[#142759] dark:bg-gradient-to-r dark:from-cyan-500 dark:via-sky-500 dark:to-indigo-600 dark:shadow-cyan-500/25 transition-all hover:-translate-y-0.5"
 							>
 								Explore Our Portfolio
-								<ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+								<ArrowRight className="h-4 w-4 text-amber-400 dark:text-white transition-transform group-hover:translate-x-1" />
 							</HashLink>
 							<HashLink
 								to="/#vision"
 								smooth
-								className="inline-flex items-center gap-2 rounded-xl border border-amber-400/40 bg-slate-900/80 px-6 py-3.5 text-sm font-semibold text-amber-100 backdrop-blur-md hover:border-amber-400/75 hover:bg-slate-900 transition-all hover:-translate-y-0.5"
+								className="inline-flex items-center gap-2 rounded-xl border border-amber-300 bg-white/90 px-6 py-3.5 text-sm font-semibold text-slate-900 shadow-sm backdrop-blur-md hover:border-amber-400 hover:bg-amber-50/70 dark:border-amber-400/40 dark:bg-slate-900/80 dark:text-amber-100 dark:hover:bg-slate-900 transition-all hover:-translate-y-0.5"
 							>
-								<Sparkles className="h-4 w-4 text-amber-400" />
+								<Sparkles className="h-4 w-4 text-amber-500 dark:text-amber-400" />
 								Our Vision &amp; Clients
 							</HashLink>
 						</motion.div>
@@ -237,17 +258,17 @@ const Hero = () => {
 						animate={{ opacity: 1, x: 0 }}
 						transition={{ duration: 0.65, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
 					>
-						<div className="glass-panel rounded-2xl p-5 sm:p-6 shadow-2xl shadow-cyan-950/40">
-							<div className="flex items-center justify-between border-b border-slate-800 pb-4">
+						<div className="glass-panel rounded-2xl p-5 sm:p-6">
+							<div className="flex items-center justify-between border-b border-slate-200 pb-4 dark:border-slate-800">
 								<div>
-									<p className="text-[11px] font-mono uppercase tracking-wider text-amber-300">
+									<p className="text-[11px] font-mono uppercase tracking-wider text-amber-700 dark:text-amber-300">
 										Flagship Systems &amp; Client Work
 									</p>
-									<h2 className="mt-1 text-lg font-bold text-white">
+									<h2 className="mt-1 text-lg font-bold text-[#0B1736] dark:text-white">
 										Delivered by Noqtre Horizon
 									</h2>
 								</div>
-								<span className="rounded-md bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 text-[11px] font-mono text-emerald-300">
+								<span className="rounded-md bg-emerald-50 border border-emerald-200 px-2.5 py-1 text-[11px] font-mono text-emerald-700 dark:bg-emerald-500/10 dark:border-emerald-500/30 dark:text-emerald-300">
 									Live &amp; Verified
 								</span>
 							</div>
@@ -262,32 +283,36 @@ const Hero = () => {
 											animate={{ opacity: 1, y: 0 }}
 											transition={{ delay: 0.25 + idx * 0.08, duration: 0.4 }}
 											whileHover={{ x: 4 }}
-											className="rounded-xl border border-slate-800/90 bg-slate-900/70 p-3.5 hover:border-cyan-500/40 transition-colors"
+											className="rounded-xl border border-slate-200/90 bg-white/85 p-3.5 hover:border-sky-300 dark:border-slate-800/90 dark:bg-slate-900/70 dark:hover:border-cyan-500/40 transition-colors"
 										>
 											<div className="flex items-start justify-between gap-3">
 												<div className="flex items-center gap-2.5">
 													<div className={`rounded-lg border p-2 ${item.accent}`}>
 														<Icon className="h-4 w-4" />
 													</div>
-													<h3 className="text-sm font-semibold text-white">{item.name}</h3>
+													<h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+														{item.name}
+													</h3>
 												</div>
 												{item.href ? (
 													<a
 														href={item.href}
 														target="_blank"
 														rel="noreferrer"
-														className="inline-flex shrink-0 items-center gap-1 rounded bg-slate-800 px-2 py-0.5 text-[10px] font-mono text-cyan-300 hover:bg-slate-700"
+														className="inline-flex shrink-0 items-center gap-1 rounded bg-slate-100 px-2 py-0.5 text-[10px] font-mono text-sky-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-cyan-300 dark:hover:bg-slate-700"
 													>
 														{item.tag}
 														<ExternalLink className="h-2.5 w-2.5" />
 													</a>
 												) : (
-													<span className="shrink-0 rounded bg-slate-800 px-2 py-0.5 text-[10px] font-mono text-slate-300">
+													<span className="shrink-0 rounded bg-slate-100 px-2 py-0.5 text-[10px] font-mono text-slate-600 dark:bg-slate-800 dark:text-slate-300">
 														{item.tag}
 													</span>
 												)}
 											</div>
-											<p className="mt-2 text-xs leading-relaxed text-slate-400">{item.detail}</p>
+											<p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+												{item.detail}
+											</p>
 										</motion.div>
 									);
 								})}
@@ -300,29 +325,31 @@ const Hero = () => {
 					initial={{ opacity: 0, y: 16 }}
 					animate={{ opacity: 1, y: 0 }}
 					transition={{ delay: 0.45, duration: 0.5 }}
-					className="mt-14 grid grid-cols-2 gap-4 border-t border-slate-800/80 pt-8 sm:grid-cols-4"
+					className="mt-14 grid grid-cols-2 gap-4 border-t border-slate-200/90 pt-8 sm:grid-cols-4 dark:border-slate-800/80"
 				>
 					{COMPANY_INFO.stats.map((stat) => (
 						<div
 							key={stat.label}
-							className="rounded-xl border border-slate-800/80 bg-slate-900/55 backdrop-blur-md px-4 py-3.5 hover:border-slate-700 transition-colors"
+							className="rounded-xl border border-slate-200 bg-white/90 px-4 py-3.5 shadow-sm dark:border-slate-800/80 dark:bg-slate-900/55 transition-colors"
 						>
-							<div className="text-lg font-bold text-white sm:text-xl">{stat.value}</div>
-							<div className="mt-0.5 text-xs text-slate-400">{stat.label}</div>
+							<div className="text-lg font-bold text-[#0B1736] dark:text-white sm:text-xl">
+								{stat.value}
+							</div>
+							<div className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{stat.label}</div>
 						</div>
 					))}
 				</motion.div>
 			</div>
 
 			{/* Continuous capabilities & clients ticker */}
-			<div className="relative z-10 border-t border-slate-800/80 bg-slate-950/75 py-3 overflow-hidden">
+			<div className="relative z-10 border-t border-slate-200 bg-[#0B1736] py-3 overflow-hidden dark:border-slate-800/80 dark:bg-slate-950/75">
 				<div className="animate-marquee gap-8 items-center">
 					{[...MARQUEE_CAPABILITIES, ...MARQUEE_CAPABILITIES].map((cap, index) => (
 						<div
 							key={`${cap}-${index}`}
-							className="flex items-center gap-3 text-xs font-mono uppercase tracking-wider text-slate-300 shrink-0"
+							className="flex items-center gap-3 text-xs font-mono uppercase tracking-wider text-slate-200 shrink-0"
 						>
-							<span className="h-1.5 w-1.5 rounded-full bg-amber-400/90" />
+							<span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
 							<span>{cap}</span>
 						</div>
 					))}

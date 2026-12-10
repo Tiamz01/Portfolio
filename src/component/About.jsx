@@ -1,12 +1,15 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { Building2, MapPin, Phone, UserCheck } from "lucide-react";
-import { COMPANY_INFO, DELIVERY_STEPS } from "../data/companyData";
+import { ArrowRight, Building2, MapPin, Phone, ShieldCheck } from "lucide-react";
+import { Link } from "react-router-dom";
+import { COMPANY_INFO, COMPANY_PROFILE, DELIVERY_STEPS } from "../data/companyData";
+import LeadershipSection from "./LeadershipSection";
 
 const About = () => {
 	return (
-		<section id="about-me" className="border-t border-slate-800/80 bg-[#070B14]">
+		<section id="about-me" className="border-t border-slate-200 bg-white dark:border-slate-800/80 dark:bg-[#070B14]">
 			<div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+				{/* Overview & Value Proposition + Methodology */}
 				<div className="grid gap-12 lg:grid-cols-12">
 					<motion.div
 						className="lg:col-span-6"
@@ -15,60 +18,63 @@ const About = () => {
 						viewport={{ once: true, amount: "some" }}
 						transition={{ duration: 0.5 }}
 					>
-						<p className="text-xs font-mono uppercase tracking-widest text-amber-300">
-							About the Enterprise
+						<p className="text-xs font-mono uppercase tracking-widest text-amber-700 dark:text-amber-300">
+							Company Profile &amp; Who We Are
 						</p>
-						<h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+						<h2 className="mt-2 text-3xl font-bold tracking-tight text-[#0B1736] dark:text-white sm:text-4xl">
 							{COMPANY_INFO.legalName}
 						</h2>
-						<p className="mt-4 text-base leading-relaxed text-slate-300">
-							<strong className="text-white">{COMPANY_INFO.legalName}</strong> is a Nigerian
-							multi-sector enterprise combining{" "}
-							<strong className="text-cyan-300">Digital &amp; Technological Solutions</strong>,{" "}
-							<strong className="text-amber-300">Sourcing &amp; Procurement</strong>, and live
-							cross-border e-commerce operations via{" "}
-							<strong className="text-emerald-300">Ranbeo</strong>—while remaining actively open to
-							high-impact commercial opportunities and strategic partnerships.
+						<p className="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-300">
+							{COMPANY_PROFILE.whoWeAre}
 						</p>
-						<p className="mt-4 text-base leading-relaxed text-slate-400">
-							Because we build and operate our own commerce, procurement, and CBM logistics
-							pipelines, we do not write theoretical software. We engineer resilient systems built for
-							real payments, freight economics, inventory accuracy, staff accountability, and
-							executive visibility.
+						<p className="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-400">
+							{COMPANY_PROFILE.valueProposition}
 						</p>
 
-						<div className="mt-8 grid gap-4 sm:grid-cols-2">
-							<div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 hover:border-cyan-500/35 transition-colors">
-								<div className="flex items-center gap-2 text-xs font-mono uppercase text-cyan-300">
-									<UserCheck className="h-4 w-4" />
-									Technical Leadership
-								</div>
-								<div className="mt-2 text-sm font-bold text-white">{COMPANY_INFO.leadName}</div>
-								<div className="text-xs text-slate-400">{COMPANY_INFO.leadTitle}</div>
-							</div>
-
-							<div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 hover:border-emerald-500/35 transition-colors">
-								<div className="flex items-center gap-2 text-xs font-mono uppercase text-emerald-300">
+						<div className="mt-7 grid gap-4 sm:grid-cols-2">
+							<div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900/60">
+								<div className="flex items-center gap-2 text-xs font-mono uppercase text-emerald-700 dark:text-emerald-300">
 									<Building2 className="h-4 w-4" />
-									Corporate Office
+									Corporate Office &amp; Hubs
 								</div>
-								<div className="mt-2 flex items-start gap-1.5 text-xs text-slate-300">
+								<div className="mt-2 flex items-start gap-1.5 text-xs text-slate-600 dark:text-slate-300">
 									<MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" />
 									<span>{COMPANY_INFO.address}</span>
 								</div>
-								<div className="mt-1.5 flex items-center gap-1.5 text-xs text-slate-300">
+								<div className="mt-1.5 flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-300">
 									<Phone className="h-3.5 w-3.5 shrink-0 text-slate-400" />
 									<span>{COMPANY_INFO.phone}</span>
 								</div>
 							</div>
+
+							<div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900/60">
+								<div className="flex items-center gap-2 text-xs font-mono uppercase text-sky-700 dark:text-cyan-300">
+									<ShieldCheck className="h-4 w-4" />
+									Governance &amp; Coverage
+								</div>
+								<p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+									Registered Nigerian Corporate Entity • Nigeria-Wide Tech Delivery &amp; China
+									Partner Sourcing Network (Guangzhou &amp; Foshan).
+								</p>
+							</div>
+						</div>
+
+						<div className="mt-7 flex flex-wrap gap-3">
+							<Link
+								to="/company-profile"
+								className="inline-flex items-center gap-2 rounded-xl bg-[#0B1736] px-5 py-3 text-sm font-semibold text-white shadow-md hover:bg-[#142759] dark:bg-gradient-to-r dark:from-cyan-500 dark:to-indigo-600 transition-all"
+							>
+								View Full Company Profile
+								<ArrowRight className="h-4 w-4 text-amber-400 dark:text-white" />
+							</Link>
 						</div>
 					</motion.div>
 
 					<div className="lg:col-span-6">
-						<p className="text-xs font-mono uppercase tracking-widest text-emerald-400">
-							How We Deliver
+						<p className="text-xs font-mono uppercase tracking-widest text-emerald-700 dark:text-emerald-400">
+							How We Work
 						</p>
-						<h3 className="mt-2 text-2xl font-bold text-white">
+						<h3 className="mt-2 text-2xl font-bold text-[#0B1736] dark:text-white">
 							4-Stage Client &amp; Commercial Methodology
 						</h3>
 
@@ -81,14 +87,16 @@ const About = () => {
 									viewport={{ once: true, amount: "some" }}
 									transition={{ duration: 0.4, delay: idx * 0.08 }}
 									whileHover={{ x: 4 }}
-									className="flex gap-4 rounded-xl border border-slate-800 bg-[#0C1323] p-4 hover:border-slate-700 transition-colors"
+									className="flex gap-4 rounded-xl border border-slate-200 bg-slate-50/70 p-4 hover:border-slate-300 dark:border-slate-800 dark:bg-[#0C1323] dark:hover:border-slate-700 transition-colors"
 								>
-									<div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-cyan-500/30 bg-cyan-500/10 font-mono text-sm font-bold text-cyan-300">
+									<div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-sky-200 bg-sky-50 font-mono text-sm font-bold text-sky-700 dark:border-cyan-500/30 dark:bg-cyan-500/10 dark:text-cyan-300">
 										{item.step}
 									</div>
 									<div>
-										<h4 className="text-base font-bold text-white">{item.title}</h4>
-										<p className="mt-1 text-sm leading-relaxed text-slate-400">
+										<h4 className="text-base font-bold text-[#0B1736] dark:text-white">
+											{item.title}
+										</h4>
+										<p className="mt-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
 											{item.description}
 										</p>
 									</div>
@@ -96,6 +104,28 @@ const About = () => {
 							))}
 						</div>
 					</div>
+				</div>
+
+				{/* Leadership & Team Sub-section */}
+				<div className="mt-20 border-t border-slate-200 pt-16 dark:border-slate-800/80">
+					<div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between mb-8">
+						<div>
+							<p className="text-xs font-mono uppercase tracking-widest text-sky-700 dark:text-cyan-400">
+								People &amp; Leadership
+							</p>
+							<h3 className="mt-2 text-2xl font-bold text-[#0B1736] dark:text-white sm:text-3xl">
+								Executive &amp; Specialist Team
+							</h3>
+						</div>
+						<Link
+							to="/company-profile#people"
+							className="text-sm font-semibold text-sky-700 hover:underline dark:text-cyan-300"
+						>
+							See Facilities, Culture &amp; Governance →
+						</Link>
+					</div>
+
+					<LeadershipSection />
 				</div>
 			</div>
 		</section>

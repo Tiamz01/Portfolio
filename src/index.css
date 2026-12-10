@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
 	--font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
 	--font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
@@ -12,28 +14,46 @@
 
 	body {
 		font-family: var(--font-sans);
+		background-color: #f8fafc;
+		color: #0f172a;
+		overflow-x: hidden;
+	}
+
+	html.dark body {
 		background-color: #060a14;
 		color: #f1f5f9;
-		overflow-x: hidden;
 	}
 }
 
 .bg-grid-pattern {
 	background-image:
-		linear-gradient(to right, rgba(148, 163, 184, 0.055) 1px, transparent 1px),
-		linear-gradient(to bottom, rgba(148, 163, 184, 0.055) 1px, transparent 1px);
+		linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+		linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
 	background-size: 48px 48px;
 }
 
+html.dark .bg-grid-pattern {
+	background-image:
+		linear-gradient(to right, rgba(148, 163, 184, 0.055) 1px, transparent 1px),
+		linear-gradient(to bottom, rgba(148, 163, 184, 0.055) 1px, transparent 1px);
+}
+
 .glass-panel {
-	background: linear-gradient(160deg, rgba(15, 23, 42, 0.84) 0%, rgba(10, 16, 31, 0.78) 100%);
+	background: linear-gradient(160deg, rgba(255, 255, 255, 0.94) 0%, rgba(248, 250, 252, 0.9) 100%);
 	backdrop-filter: blur(18px);
 	-webkit-backdrop-filter: blur(18px);
+	border: 1px solid rgba(15, 23, 42, 0.09);
+	box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.08);
+}
+
+html.dark .glass-panel {
+	background: linear-gradient(160deg, rgba(15, 23, 42, 0.84) 0%, rgba(10, 16, 31, 0.78) 100%);
 	border: 1px solid rgba(148, 163, 184, 0.14);
+	box-shadow: 0 20px 40px -16px rgba(0, 0, 0, 0.45);
 }
 
 .gradient-headline {
-	background: linear-gradient(125deg, #ffffff 0%, #38bdf8 38%, #fbbf24 72%, #34d399 100%);
+	background: linear-gradient(125deg, #0b1736 0%, #0284c7 40%, #d97706 75%, #059669 100%);
 	background-size: 200% auto;
 	-webkit-background-clip: text;
 	-webkit-text-fill-color: transparent;
@@ -41,9 +61,17 @@
 	animation: shimmerGradient 8s ease-in-out infinite;
 }
 
+html.dark .gradient-headline {
+	background: linear-gradient(125deg, #ffffff 0%, #38bdf8 38%, #fbbf24 72%, #34d399 100%);
+	background-size: 200% auto;
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	background-clip: text;
+}
+
 .gold-pill {
-	background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(56, 189, 248, 0.1));
-	border: 1px solid rgba(251, 191, 36, 0.35);
+	background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(14, 165, 233, 0.08));
+	border: 1px solid rgba(217, 119, 6, 0.35);
 }
 
 @keyframes shimmerGradient {

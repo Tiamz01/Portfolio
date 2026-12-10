@@ -1,25 +1,29 @@
 import { Routes, Route } from "react-router-dom";
-import { Contact, Navbar, Footer } from "./component";
+import { Contact, Navbar, Footer, CompanyProfilePage } from "./component";
 import Home from "./component/Home.jsx";
+import { ThemeProvider } from "./utils/ThemeContext.jsx";
 
 function App() {
 	return (
-		<Routes>
-			<Route path="/" element={<Home />} />
-			<Route
-				path="/contact"
-				element={
-					<div className="min-h-screen bg-[#070B14] text-slate-100 flex flex-col">
-						<Navbar />
-						<div className="flex-1">
-							<Contact standalone />
+		<ThemeProvider>
+			<Routes>
+				<Route path="/" element={<Home />} />
+				<Route path="/company-profile" element={<CompanyProfilePage />} />
+				<Route
+					path="/contact"
+					element={
+						<div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-[#070B14] dark:text-slate-100 flex flex-col">
+							<Navbar />
+							<div className="flex-1">
+								<Contact standalone />
+							</div>
+							<Footer />
 						</div>
-						<Footer />
-					</div>
-				}
-			/>
-			<Route path="*" element={<Home />} />
-		</Routes>
+					}
+				/>
+				<Route path="*" element={<Home />} />
+			</Routes>
+		</ThemeProvider>
 	);
 }
 

@@ -7,6 +7,16 @@ import Creditcard from "../assets/Creditcard.jpg";
 import ECS from "../assets/ECS.png";
 import BKS from "../assets/BCS.jpeg";
 import absenteeism from "../assets/absenteeism.jpeg";
+import ranbeoImg from "../assets/ranbeo.jpg";
+import sgilImg from "../assets/sgil.jpg";
+import sentinelImg from "../assets/sentinelpin.jpg";
+import lagosRiskImg from "../assets/lagos-risk.jpg";
+import tiamztechImg from "../assets/UI_screenshot.png";
+import psychedeliaImg from "../assets/psychedelia.png";
+import astraImg from "../assets/astra.png";
+import vendotrakImg from "../assets/vendotrak.jpg";
+import communityplusImg from "../assets/communityplus.jpg";
+import musicStoreBiImg from "../assets/musicstore-bi.jpg";
 
 export const COMPANY_INFO = {
 	legalName: "Noqtre Horizon Enterprises Limited",
@@ -20,7 +30,7 @@ export const COMPANY_INFO = {
 	phone: "+234 814 857 9864",
 	email: "contact@noqtrehorizon.com",
 	leadName: "Ismail Tiamiyu",
-	leadTitle: "Founder & Principal Solutions Architect",
+	leadTitle: "Founder / Head of Engineering & Business",
 	socials: {
 		github: "https://github.com/Tiamz01",
 		linkedin: "https://www.linkedin.com/in/tiamz-is/",
@@ -40,42 +50,42 @@ export const CLIENTS = [
 		initials: "SG",
 		sector: "Sales & Inventory Operations",
 		engagement: "Enterprise Sales Management System",
-		accent: "border-emerald-500/30 bg-emerald-500/10 text-emerald-300",
+		accent: "border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300",
 	},
 	{
 		name: "Lagos State",
 		initials: "LS",
 		sector: "Public Infrastructure & Geospatial",
 		engagement: "100m Flood & Road-Corridor Risk Mapping",
-		accent: "border-cyan-500/30 bg-cyan-500/10 text-cyan-300",
+		accent: "border-sky-200 bg-sky-50 text-sky-700 dark:border-cyan-500/30 dark:bg-cyan-500/10 dark:text-cyan-300",
 	},
 	{
 		name: "Bokmart",
 		initials: "BM",
 		sector: "Retail & Commercial Trade",
 		engagement: "Digital Commerce & Operations Support",
-		accent: "border-amber-500/30 bg-amber-500/10 text-amber-300",
+		accent: "border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300",
 	},
 	{
 		name: "Wags Enterprises",
 		initials: "WE",
 		sector: "Enterprise Commerce & Distribution",
 		engagement: "Business Systems & Procurement Solutions",
-		accent: "border-indigo-500/30 bg-indigo-500/10 text-indigo-300",
+		accent: "border-indigo-200 bg-indigo-50 text-indigo-700 dark:border-indigo-500/30 dark:bg-indigo-500/10 dark:text-indigo-300",
 	},
 	{
 		name: "Wasi Finance",
 		initials: "WF",
 		sector: "Financial Services & Credit Ops",
 		engagement: "Digital Finance & Risk Decisioning",
-		accent: "border-sky-500/30 bg-sky-500/10 text-sky-300",
+		accent: "border-blue-200 bg-blue-50 text-blue-700 dark:border-sky-500/30 dark:bg-sky-500/10 dark:text-sky-300",
 	},
 	{
 		name: "Ranbeo",
 		initials: "RB",
 		sector: "Cross-Border E-Commerce & Logistics",
 		engagement: "Flagship Trade & Dynamic CBM Platform",
-		accent: "border-amber-400/40 bg-amber-500/15 text-amber-200",
+		accent: "border-amber-300 bg-amber-50 text-amber-800 dark:border-amber-400/40 dark:bg-amber-500/15 dark:text-amber-200",
 	},
 ];
 
@@ -106,6 +116,150 @@ export const VISION_GOALS = {
 			code: "04",
 			title: "Commercial Partnership & Scale",
 			detail: "Stay open to strategic ventures, distribution alliances, and long-term enterprise co-development.",
+		},
+	],
+};
+
+export const COMPANY_PROFILE = {
+	whoWeAre:
+		"Noqtre Horizon Enterprises Limited is a Lagos-headquartered Nigerian enterprise combining software & data engineering with global sourcing, cross-border e-commerce (Ranbeo), and strategic commercial ventures. Because we build and operate live commerce and supply-chain infrastructure ourselves, every system we deliver for clients is engineered for real-world accountability, speed, and commercial growth.",
+	valueProposition:
+		"One integrated partner for digitalizing your business operations, sourcing verified goods globally, and scaling revenue—backed by proven production systems rather than untested theory.",
+	coreValues: [
+		{
+			title: "Trust & Accountability",
+			description: "Escrow-grade financial controls, clear audit trails, and honest delivery commitments.",
+		},
+		{
+			title: "Operational Practicality",
+			description: "Software and data systems built around how Nigerian and African businesses actually run.",
+		},
+		{
+			title: "Quality Without Compromise",
+			description: "Pre-shipment factory inspections in procurement and strict security validation in code.",
+		},
+		{
+			title: "Long-Term Partnership",
+			description: "Open to joint ventures, commercial alliances, and continuous post-launch support.",
+		},
+	],
+	milestones: [
+		{
+			period: "Foundation",
+			title: "Digital Engineering & Analytics Practice",
+			detail: "Launched software engineering and applied data analytics deliveries across retail, hospitality, BI, and web platforms.",
+		},
+		{
+			period: "Enterprise Expansion",
+			title: "SGIL, Financial Risk & Public-Sector Geospatial",
+			detail: "Delivered SGIL Sales Management System, SentinelPIN real-time fraud scoring, and Lagos State 100m flood & road-corridor risk mapping.",
+		},
+		{
+			period: "Flagship Trade Platform",
+			title: "Ranbeo Cross-Border E-Commerce & CBM Logistics",
+			detail: "Built and launched ranbeo.com under Noqtre Horizon—unifying verified China sourcing, escrow payments, and dynamic Air/Sea CBM logistics.",
+		},
+		{
+			period: "Current Horizon",
+			title: "Multi-Sector Enterprise & Commercial Ventures",
+			detail: "Serving clients including SGIL, Bokmart, Wags Enterprises, and Wasi Finance while exploring new technology and trade partnerships.",
+		},
+	],
+	team: [
+		{
+			name: "Ismail Tiamiyu",
+			role: "Founder / Head of Engineering & Business",
+			initials: "IT",
+			photo: "/team/ismail.jpg",
+			linkedin: "https://www.linkedin.com/in/tiamz-is/",
+			bio: "Leads corporate strategy, business development, full-stack software architecture, and applied machine learning across Noqtre Horizon's enterprise solutions and Ranbeo.",
+			accent: "bg-[#0B1736] text-amber-300 border-amber-400/40",
+		},
+		{
+			name: "Aishat Adewunmi",
+			role: "Sourcing & Procurement Executive",
+			initials: "AA",
+			photo: "/team/aishat.jpg",
+			linkedin: "https://www.linkedin.com/in/aishaadewunmi/",
+			bio: "Directs supplier discovery, factory vetting, commercial rate negotiation, pre-shipment quality inspection, and consolidated procurement workflows across international trade corridors.",
+			accent: "bg-amber-600 text-white border-amber-400/50",
+		},
+		{
+			name: "Olawale Hassan",
+			role: "Chief Technology Officer (CTO)",
+			initials: "OH",
+			photo: "/team/olawale.jpg",
+			linkedin: null,
+			bio: "Oversees technical governance, systems reliability, cloud architecture, and end-to-end engineering execution across client software deployments and core platforms.",
+			accent: "bg-sky-700 text-white border-sky-400/50",
+		},
+	],
+	cultureAndCareers: {
+		summary:
+			"We operate with an ownership-first, builder mindset—combining disciplined software engineering with hands-on commercial execution. Every team member contributes directly to live products, client outcomes, and operational clarity.",
+		traits: [
+			"High-ownership engineering and transparent communication",
+			"Real-world problem solving across software, data, and trade",
+			"Continuous learning across AI, cloud systems, and supply chain",
+		],
+		openRolesNote:
+			"Always open to connecting with full-stack engineers, data analysts, procurement specialists, and commercial partners.",
+	},
+	facilities: [
+		{
+			title: "Corporate Headquarters — Lagos",
+			location: "44, Oguntolu Street, Onipanu, Shomolu, Lagos State, Nigeria",
+			scope: "Executive operations, software engineering studio, client onboarding, and local coordination.",
+		},
+		{
+			title: "Domestic Service Coverage",
+			location: "Lagos, Abuja & Nationwide (Nigeria)",
+			scope: "Enterprise software rollouts, sales & logistics systems, and commercial fulfillment hubs.",
+		},
+		{
+			title: "International Sourcing & Cargo Hubs",
+			location: "Guangzhou & Foshan, Guangdong, China (Partner Network)",
+			scope: "Pre-shipment factory inspection, cargo consolidation, and Air/Sea CBM freight routing.",
+		},
+	],
+	targetIndustries: [
+		{
+			sector: "Retail, Wholesale & E-Commerce",
+			examples: "Sales & POS systems, multi-vendor storefronts, inventory control (Ranbeo, SGIL, Bokmart).",
+		},
+		{
+			sector: "Logistics, Freight & Supply Chain",
+			examples: "Dynamic Air/Sea CBM rate engines, consignment tracking, warehouse hub routing.",
+		},
+		{
+			sector: "Financial Services & Credit",
+			examples: "Real-time fraud scoring, credit risk modeling, escrow & reconciliation ledgers (Wasi Finance, SentinelPIN).",
+		},
+		{
+			sector: "Public Sector & Infrastructure",
+			examples: "Geospatial flood & road-corridor exposure analytics and decision dashboards (Lagos State).",
+		},
+		{
+			sector: "Hospitality, EdTech & Services",
+			examples: "Revenue analytics, learning & mentorship portals, and community apps (Astra, Psychedelia, CommunityPlus).",
+		},
+	],
+	governance: [
+		{
+			title: "Registered Nigerian Corporate Entity",
+			detail: "Incorporated and operating as Noqtre Horizon Enterprises Limited in Lagos State, Nigeria.",
+		},
+		{
+			title: "Role-Based Access & Data Protection",
+			detail: "Strict PostgreSQL Row-Level Security (RLS), encrypted sessions, and NDPR/NDPA-aligned data handling.",
+		},
+		{
+			title: "Escrow & Financial Auditability",
+			detail: "Automated invoice receipts, commission ledgers, and immutable administrative audit trails.",
+		},
+		{
+			title: "Pre-Shipment Quality Assurance",
+			detail: "Supplier verification and physical inspection standards before international cargo dispatch.",
 		},
 	],
 };
@@ -206,9 +360,9 @@ export const PROJECTS = [
 			"Full order lifecycle tracking, automated email notifications, and branded digital receipt generation",
 		],
 		metrics: ["Live Production", "Escrow & Sales", "Air & Sea CBM Engine"],
+		image: ranbeoImg,
 		liveUrl: "https://ranbeo.com",
 		repoUrl: null,
-		visualTheme: "ranbeo",
 	},
 	{
 		id: "sgil-sales-system",
@@ -229,9 +383,9 @@ export const PROJECTS = [
 			"Role-based access controls and management sales summaries across daily, weekly, and monthly periods",
 		],
 		metrics: ["Sales & Billing", "Inventory Control", "Management Reporting"],
+		image: sgilImg,
 		liveUrl: null,
 		repoUrl: null,
-		visualTheme: "sgil",
 	},
 	{
 		id: "sentinel-pin",
@@ -252,9 +406,9 @@ export const PROJECTS = [
 			"Interactive live demo deployed on Streamlit with instant Approve, Step-Up Challenge, and Freeze/Decline decisions",
 		],
 		metrics: ["83.92 ms p95", "1.0000 Test PR-AUC", "Live Streamlit App"],
+		image: sentinelImg,
 		liveUrl: "https://atmcardsecuritylayer.streamlit.app/",
 		repoUrl: "https://github.com/Tiamz01/ATM_Card_security_layer",
-		visualTheme: "sentinel",
 	},
 	{
 		id: "lagos-geospatial-risk",
@@ -275,31 +429,31 @@ export const PROJECTS = [
 			"Delivers interactive risk heatmaps and executive policy insights for drainage & corridor planning",
 		],
 		metrics: ["100m Grid Precision", "20 Lagos LGAs", "Road Exposure Map"],
+		image: lagosRiskImg,
 		liveUrl: null,
 		repoUrl: "https://github.com/Tiamz01/Lagos_flood_flood_risk_Assessment",
-		visualTheme: "geospatial",
 	},
 	{
-		id: "tiamztech-portal",
-		title: "TiamzTech — Engineering & Digital Solutions Showcase",
+		id: "astra-mentorship",
+		title: "Astra — Trading Mentorship & Learning Platform",
 		category: "Flagship Platforms",
-		featured: false,
-		badge: "Live Web Platform",
-		clientOrEntity: "Noqtre Horizon / TiamzTech",
+		featured: true,
+		badge: "Live Client Platform",
+		clientOrEntity: "Astra / Divya Special",
 		summary:
-			"Interactive digital engineering and technology portfolio showcasing web platforms, applied data solutions, and full-stack product delivery.",
+			"Conversion-focused mentorship web platform for a 3-month Forex & Synthetic Indices program featuring structured curriculum, pricing tiers, certification, and waitlist onboarding.",
 		problem:
-			"Prospective business clients need a fast, structured way to review live technical builds and initiate project conversations.",
+			"Training programs need clear authority, curriculum transparency, and frictionless onboarding to convert prospective students globally.",
 		architecture:
-			"Responsive single-page React web application deployed on Vercel with smooth transitions and direct inquiry workflows.",
+			"Modern web application with dedicated curriculum, pricing, testimonials, certification, and waitlist conversion flows.",
 		highlights: [
-			"Clean presentation of software engineering and data science deliverables",
-			"Fast global CDN delivery via Vercel",
+			"6-module curriculum breakdown, pricing plans, and student testimonials",
+			"High-speed production deployment live on Vercel",
 		],
-		metrics: ["Live on Vercel", "Responsive Web", "Client Showcase"],
-		liveUrl: "https://tiamztech.vercel.app/",
-		repoUrl: "https://github.com/Tiamz01/Portfolio",
-		visualTheme: "tiamztech",
+		metrics: ["Live on Vercel", "6-Module Curriculum", "Waitlist Conversion"],
+		image: astraImg,
+		liveUrl: "https://astra-drab-kappa.vercel.app/",
+		repoUrl: "https://github.com/Tiamz01/Astra",
 	},
 	{
 		id: "psychedelia-platform",
@@ -313,37 +467,37 @@ export const PROJECTS = [
 		problem:
 			"Technical education brands need modern, high-engagement digital experiences that convert visitors into enrolled students.",
 		architecture:
-			"Next.js App Router platform featuring interactive 3D canvas rendering, smooth motion choreography, and responsive theme support.",
+			"Interactive web platform featuring 3D canvas rendering, smooth motion choreography, and responsive theme support.",
 		highlights: [
 			"Interactive 3D data-nebula hero and structured curriculum & certification modules",
 			"Production deployment live on Vercel",
 		],
 		metrics: ["Live on Vercel", "3D WebGL Visuals", "Enrollment Flow"],
+		image: psychedeliaImg,
 		liveUrl: "https://pschedelia.vercel.app/",
 		repoUrl: "https://github.com/Tiamz01/psychedelia",
-		visualTheme: "psychedelia",
 	},
 	{
-		id: "astra-mentorship",
-		title: "Astra — Trading Mentorship & Learning Platform",
+		id: "tiamztech-portal",
+		title: "TiamzTech — Engineering & Digital Solutions Showcase",
 		category: "Flagship Platforms",
 		featured: false,
-		badge: "Live Client Platform",
-		clientOrEntity: "Astra / Divya Special",
+		badge: "Live Web Platform",
+		clientOrEntity: "Noqtre Horizon / TiamzTech",
 		summary:
-			"Conversion-focused mentorship web platform for a 3-month Forex & Synthetic Indices program featuring structured curriculum, pricing tiers, certification, and waitlist onboarding.",
+			"Interactive digital engineering and technology portfolio showcasing web platforms, applied data solutions, and full-stack product delivery.",
 		problem:
-			"Training programs need clear authority, curriculum transparency, and frictionless onboarding to convert prospective students globally.",
+			"Prospective business clients need a fast, structured way to review live technical builds and initiate project conversations.",
 		architecture:
-			"Modern Next.js web application with dedicated curriculum, pricing, testimonials, certification, and waitlist conversion flows.",
+			"Responsive single-page web application deployed on Vercel with smooth transitions and direct inquiry workflows.",
 		highlights: [
-			"6-module curriculum breakdown, pricing plans, and student testimonials",
-			"High-speed production deployment live on Vercel",
+			"Clean presentation of software engineering and data science deliverables",
+			"Fast global CDN delivery via Vercel",
 		],
-		metrics: ["Live on Vercel", "6-Module Curriculum", "Waitlist Conversion"],
-		liveUrl: "https://astra-drab-kappa.vercel.app/",
-		repoUrl: "https://github.com/Tiamz01/Astra",
-		visualTheme: "astra",
+		metrics: ["Live on Vercel", "Responsive Web", "Client Showcase"],
+		image: tiamztechImg,
+		liveUrl: "https://tiamztech.vercel.app/",
+		repoUrl: "https://github.com/Tiamz01/Portfolio",
 	},
 	{
 		id: "vendotrak-partner",
@@ -363,9 +517,9 @@ export const PROJECTS = [
 			"Live production platform accessible at vendotrak.com",
 		],
 		metrics: ["Partner Build", "RFQ to Payment", "Live Production"],
+		image: vendotrakImg,
 		liveUrl: "https://vendotrak.com/",
 		repoUrl: null,
-		visualTheme: "vendotrak",
 	},
 	{
 		id: "communityplus-partner",
@@ -385,9 +539,9 @@ export const PROJECTS = [
 			"Designed for everyday mobile usability and community coordination",
 		],
 		metrics: ["Partner Build", "Mobile App", "Community Platform"],
+		image: communityplusImg,
 		liveUrl: null,
 		repoUrl: null,
-		visualTheme: "communityplus",
 	},
 	{
 		id: "digital-store-bi",
@@ -407,9 +561,9 @@ export const PROJECTS = [
 			"Customer lifetime spend ranking and sales representative performance tracking",
 		],
 		metrics: ["Sales BI", "Invoice Analytics", "Executive Dashboards"],
+		image: musicStoreBiImg,
 		liveUrl: null,
 		repoUrl: "https://github.com/Tiamz01/Digital-Music-Store-Database",
-		visualTheme: "bi",
 	},
 	{
 		id: "hospitality-sales-analytics",
@@ -439,7 +593,7 @@ export const PROJECTS = [
 		category: "Sales & Commerce",
 		featured: false,
 		badge: "Live Retail Storefront",
-		clientOrEntity: "Retail Commerce",
+		clientOrEntity: "Bokmart / Retail Commerce",
 		summary:
 			"Responsive e-commerce storefront featuring catalog browsing, instant cart state management, and streamlined checkout UX.",
 		problem:
@@ -483,7 +637,7 @@ export const PROJECTS = [
 		category: "Data, ML & Geospatial",
 		featured: false,
 		badge: "Workforce & Shift ML",
-		clientOrEntity: "Operations & HR Intelligence",
+		clientOrEntity: "Wags Enterprises / Operations",
 		summary:
 			"Predictive machine learning and HR operations analytics identifying key drivers of staff absenteeism and shift reliability.",
 		problem:
