@@ -19,7 +19,6 @@ Official corporate website and technology solutions portfolio for **Noqtre Horiz
 - **SGIL Sales Management System** — Sales order processing, inventory control, customer invoicing, and management reporting.
 - **SentinelPIN (`ATM_Card_security_layer`)** — Sub-85ms real-time behavioral fraud scoring and Redis step-up authorization layer (`FastAPI`, `Redis`, `LightGBM`, `IsolationForest`, `SHAP`).
 - **Lagos 100m Geospatial Flood & Road-Corridor Exposure Pipeline** — Spatial Block CV + LightGBM road-exposure analytics across 20 Lagos LGAs (`Python`, `OpenStreetMap`, `Pydeck/Streamlit`).
-- **Interactive Logistics & Fleet System Blueprint** — 4-module architecture walkthrough covering Dispatch & Waybill, Dynamic Freight Pricing & Hubs, Geospatial Corridor Risk, and Billing & Anomaly Guard.
 - **Commercial BI, Retail E-Commerce, FinTech UI, Psychedelia WebGL & Applied ML Apps** — SQLite + Power BI, Hospitality revenue analytics, React/Redux storefront, Next.js/Three.js, Workforce Absenteeism ML, Credit Risk & NLP classifiers.
 
 ---
@@ -45,10 +44,9 @@ notreportofolio/
 │   └── Data_Resume.pdf          # Technical Lead profile PDF
 ├── src/
 │   ├── assets/                  # Project cover screenshots
-│   ├── component/               # Modular UI sections (Hero, Capabilities, Portfolio, LogisticsBlueprint, etc.)
+│   ├── component/               # Modular UI sections (Hero, Capabilities, Portfolio, Skills, About, Contact)
 │   ├── data/
-│   │   ├── companyData.js       # Corporate profile, service arms, projects & tech stack
-│   │   └── logisticsBlueprintData.js # Interactive logistics blueprint modules & roadmap
+│   │   └── companyData.js       # Corporate profile, service arms, projects & tech stack
 │   ├── utils/
 │   │   └── HashLink.jsx         # Smooth-scrolling hash link helper
 │   ├── App.jsx                  # Application routes

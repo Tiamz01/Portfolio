@@ -4,7 +4,6 @@ import {
 	Hero,
 	Capabilities,
 	Portfolio,
-	LogisticsBlueprint,
 	Skills,
 	About,
 	Contact,
@@ -19,7 +18,6 @@ const Home = () => {
 				<Hero />
 				<Capabilities />
 				<Portfolio />
-				<LogisticsBlueprint />
 				<Skills />
 				<About />
 				<Contact />

@@ -106,20 +106,20 @@ const Hero = () => {
 
 						<motion.div variants={itemVariants} className="mt-9 flex flex-wrap items-center gap-4">
 							<HashLink
-								to="/#logistics-blueprint"
+								to="/#works"
 								smooth
 								className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 via-sky-500 to-indigo-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-cyan-500/25 hover:shadow-cyan-400/40 transition-all hover:-translate-y-0.5"
 							>
-								Explore Logistics System Blueprint
+								View Handled Projects
 								<ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
 							</HashLink>
 							<HashLink
-								to="/#works"
+								to="/#contact-section"
 								smooth
 								className="inline-flex items-center gap-2 rounded-xl border border-amber-400/35 bg-slate-900/80 px-6 py-3.5 text-sm font-semibold text-amber-100 hover:border-amber-400/70 hover:bg-slate-900 transition-all hover:-translate-y-0.5"
 							>
 								<Sparkles className="h-4 w-4 text-amber-400" />
-								View Handled Projects
+								Partner With Us
 							</HashLink>
 						</motion.div>
 					</motion.div>

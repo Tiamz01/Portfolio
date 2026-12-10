@@ -8,7 +8,6 @@ import { COMPANY_INFO } from "../data/companyData";
 const NAV_ITEMS = [
 	{ label: "Solutions", to: "/#solutions" },
 	{ label: "Projects", to: "/#works" },
-	{ label: "Logistics Blueprint", to: "/#logistics-blueprint" },
 	{ label: "Tech Stack", to: "/#stack" },
 	{ label: "About", to: "/#about-me" },
 ];

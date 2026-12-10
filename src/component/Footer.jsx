@@ -30,8 +30,8 @@ const Footer = () => {
 						<HashLink to="/#works" smooth className="hover:text-cyan-300">
 							Projects
 						</HashLink>
-						<HashLink to="/#logistics-blueprint" smooth className="hover:text-cyan-300">
-							Logistics Blueprint
+						<HashLink to="/#stack" smooth className="hover:text-cyan-300">
+							Tech Stack
 						</HashLink>
 						<HashLink to="/#about-me" smooth className="hover:text-cyan-300">
 							About
