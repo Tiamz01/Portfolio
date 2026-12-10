@@ -61,7 +61,7 @@ const ProjectModal = ({ project, onClose }) => {
 								{project.title}
 							</h3>
 							<p className="mt-2 text-sm text-slate-400">
-								Entity / Domain:{" "}
+								Client / Entity:{" "}
 								<span className="text-slate-200 font-medium">{project.clientOrEntity}</span>
 							</p>
 
@@ -82,7 +82,7 @@ const ProjectModal = ({ project, onClose }) => {
 								<div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
 									<div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-cyan-300">
 										<Layers className="h-4 w-4" />
-										System Architecture
+										Solution Design
 									</div>
 									<p className="mt-2 text-xs leading-relaxed text-slate-300 sm:text-sm">
 										{project.architecture}
@@ -92,7 +92,7 @@ const ProjectModal = ({ project, onClose }) => {
 
 							<div className="mt-6">
 								<h4 className="text-xs font-mono uppercase tracking-wider text-emerald-300">
-									Key Capabilities &amp; Outcomes
+									Key Capabilities &amp; Business Outcomes
 								</h4>
 								<ul className="mt-3 space-y-2.5">
 									{project.highlights.map((item) => (
@@ -102,22 +102,6 @@ const ProjectModal = ({ project, onClose }) => {
 										</li>
 									))}
 								</ul>
-							</div>
-
-							<div className="mt-6 border-t border-slate-800 pt-5">
-								<h4 className="text-xs font-mono uppercase tracking-wider text-slate-400">
-									Technology Stack
-								</h4>
-								<div className="mt-3 flex flex-wrap gap-2">
-									{project.stack.map((tech) => (
-										<span
-											key={tech}
-											className="rounded-lg border border-slate-700/80 bg-slate-900 px-3 py-1 text-xs font-mono text-slate-200"
-										>
-											{tech}
-										</span>
-									))}
-								</div>
 							</div>
 
 							{(project.liveUrl || project.repoUrl) && (
@@ -141,7 +125,7 @@ const ProjectModal = ({ project, onClose }) => {
 											className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-5 py-2.5 text-sm font-semibold text-slate-200 hover:border-slate-500 hover:text-white transition-all"
 										>
 											<FaGithub className="h-4 w-4" />
-											Inspect Repository
+											View Repository
 										</a>
 									)}
 								</div>

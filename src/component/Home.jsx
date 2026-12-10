@@ -2,9 +2,10 @@ import React from "react";
 import {
 	Navbar,
 	Hero,
+	ClientsTrust,
 	Capabilities,
+	VisionGoals,
 	Portfolio,
-	Skills,
 	About,
 	Contact,
 	Footer,
@@ -16,9 +17,10 @@ const Home = () => {
 			<Navbar />
 			<main>
 				<Hero />
+				<ClientsTrust />
 				<Capabilities />
+				<VisionGoals />
 				<Portfolio />
-				<Skills />
 				<About />
 				<Contact />
 			</main>

@@ -1,5 +1,16 @@
 import React from "react";
-import { Globe, ShieldAlert, MapPin, BarChart2, Sparkles, PackageCheck } from "lucide-react";
+import {
+	Globe,
+	ShieldAlert,
+	MapPin,
+	BarChart2,
+	Sparkles,
+	PackageCheck,
+	TrendingUp,
+	Smartphone,
+	Briefcase,
+	Code2,
+} from "lucide-react";
 
 const THEME_CONFIG = {
 	ranbeo: {
@@ -8,7 +19,7 @@ const THEME_CONFIG = {
 		iconColor: "text-amber-300",
 		title: "RANBEO.COM",
 		subtitle: "B2B/B2C Commerce • Escrow • Dynamic CBM Logistics",
-		pills: ["Air & Sea CBM", "Paystack / Flutterwave", "China Hub Routing"],
+		pills: ["Air & Sea CBM", "Escrow Ledger", "China Hub Routing"],
 	},
 	sgil: {
 		bg: "from-emerald-500/20 via-slate-900 to-teal-500/20",
@@ -24,15 +35,47 @@ const THEME_CONFIG = {
 		iconColor: "text-indigo-300",
 		title: "SENTINELPIN ENGINE",
 		subtitle: "ISO 8583 Behavioral Fraud & Step-Up Scoring",
-		pills: ["FastAPI + Redis", "LightGBM + SHAP", "83.92 ms p95"],
+		pills: ["Live Streamlit App", "SHAP Explainability", "83.92 ms p95"],
 	},
 	geospatial: {
 		bg: "from-cyan-500/20 via-slate-900 to-emerald-500/20",
 		icon: MapPin,
 		iconColor: "text-cyan-300",
-		title: "LAGOS 100M RISK GRID",
+		title: "LAGOS STATE 100M GRID",
 		subtitle: "Geospatial Flood & Road-Corridor Exposure ML",
-		pills: ["20 Lagos LGAs", "OpenStreetMap Roads", "Spatial Block CV"],
+		pills: ["20 Lagos LGAs", "Road Network Risk", "Policy Insights"],
+	},
+	tiamztech: {
+		bg: "from-sky-500/20 via-slate-900 to-cyan-500/20",
+		icon: Code2,
+		iconColor: "text-sky-300",
+		title: "TIAMZTECH.VERCEL.APP",
+		subtitle: "Engineering & Digital Solutions Showcase",
+		pills: ["Live on Vercel", "Software & Data", "Product Delivery"],
+	},
+	astra: {
+		bg: "from-amber-500/20 via-slate-900 to-indigo-500/20",
+		icon: TrendingUp,
+		iconColor: "text-amber-300",
+		title: "ASTRA MENTORSHIP",
+		subtitle: "Forex & Synthetic Indices Learning Portal",
+		pills: ["Live on Vercel", "6-Module Curriculum", "Waitlist Funnel"],
+	},
+	vendotrak: {
+		bg: "from-emerald-500/20 via-slate-900 to-cyan-500/20",
+		icon: Briefcase,
+		iconColor: "text-emerald-300",
+		title: "VENDOTRAK.COM",
+		subtitle: "SupplierHub & Procure 360 B2B Procurement Network",
+		pills: ["Partner Network", "RFQ to Payment", "Live Production"],
+	},
+	communityplus: {
+		bg: "from-purple-500/20 via-slate-900 to-indigo-500/20",
+		icon: Smartphone,
+		iconColor: "text-purple-300",
+		title: "COMMUNITYPLUS APP",
+		subtitle: "Mobile Community & Service Coordination Platform",
+		pills: ["Partner Network", "Mobile App", "Member Engagement"],
 	},
 	bi: {
 		bg: "from-sky-500/20 via-slate-900 to-indigo-500/20",
@@ -40,15 +83,15 @@ const THEME_CONFIG = {
 		iconColor: "text-sky-300",
 		title: "COMMERCIAL BI & SQL",
 		subtitle: "Store Sales, Invoice & Cohort Analytics",
-		pills: ["SQLite", "Power BI", "Territory Revenue"],
+		pills: ["Sales Analytics", "Power BI", "Territory Revenue"],
 	},
 	psychedelia: {
 		bg: "from-purple-500/20 via-slate-900 to-cyan-500/20",
 		icon: Sparkles,
 		iconColor: "text-purple-300",
 		title: "PSYCHEDELIA WEBGL",
-		subtitle: "Next.js • TypeScript • Three.js Data Nebula",
-		pills: ["App Router", "Three.js", "Framer Motion"],
+		subtitle: "Interactive 3D Data & EdTech Experience",
+		pills: ["Live on Vercel", "3D WebGL", "Interactive UI"],
 	},
 };
 

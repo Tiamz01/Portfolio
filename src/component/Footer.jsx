@@ -24,14 +24,17 @@ const Footer = () => {
 					</div>
 
 					<div className="flex flex-wrap items-center gap-5 text-xs font-medium text-slate-400">
+						<HashLink to="/#clients" smooth className="hover:text-cyan-300">
+							Clients
+						</HashLink>
 						<HashLink to="/#solutions" smooth className="hover:text-cyan-300">
-							Solutions
+							Services
+						</HashLink>
+						<HashLink to="/#vision" smooth className="hover:text-cyan-300">
+							Vision &amp; Goals
 						</HashLink>
 						<HashLink to="/#works" smooth className="hover:text-cyan-300">
 							Projects
-						</HashLink>
-						<HashLink to="/#stack" smooth className="hover:text-cyan-300">
-							Tech Stack
 						</HashLink>
 						<HashLink to="/#about-me" smooth className="hover:text-cyan-300">
 							About
@@ -74,7 +77,7 @@ const Footer = () => {
 						&copy; {year} {COMPANY_INFO.legalName}. All rights reserved.
 					</span>
 					<span>
-						Technical Lead: {COMPANY_INFO.leadName} ({COMPANY_INFO.leadTitle})
+						Leadership: {COMPANY_INFO.leadName} ({COMPANY_INFO.leadTitle})
 					</span>
 				</div>
 			</div>

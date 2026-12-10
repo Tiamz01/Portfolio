@@ -6,9 +6,10 @@ import BrandLogo from "./BrandLogo";
 import { COMPANY_INFO } from "../data/companyData";
 
 const NAV_ITEMS = [
-	{ label: "Solutions", to: "/#solutions" },
+	{ label: "Clients", to: "/#clients" },
+	{ label: "Services", to: "/#solutions" },
+	{ label: "Vision & Goals", to: "/#vision" },
 	{ label: "Projects", to: "/#works" },
-	{ label: "Tech Stack", to: "/#stack" },
 	{ label: "About", to: "/#about-me" },
 ];
 
@@ -56,14 +57,14 @@ const Navbar = () => {
 						className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900/70 px-3.5 py-2 text-xs font-semibold text-slate-200 hover:border-slate-500 hover:text-white transition-all"
 					>
 						<FileText className="h-3.5 w-3.5 text-cyan-400" />
-						Lead Profile
+						Company Profile
 					</a>
 					<HashLink
 						to="/#contact-section"
 						smooth
 						className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-cyan-500 to-indigo-600 px-4 py-2 text-xs font-semibold text-white shadow-lg shadow-cyan-500/20 hover:from-cyan-400 hover:to-indigo-500 transition-all"
 					>
-						Start a Project
+						Work With Us
 						<ArrowUpRight className="h-3.5 w-3.5" />
 					</HashLink>
 				</div>
@@ -100,14 +101,14 @@ const Navbar = () => {
 								className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-700 px-4 py-2.5 text-sm font-semibold text-slate-200"
 							>
 								<FileText className="h-4 w-4 text-cyan-400" />
-								Technical Lead Profile (PDF)
+								Company &amp; Lead Profile (PDF)
 							</a>
 							<Link
 								to="/contact"
 								onClick={() => setMobileOpen(false)}
 								className="inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-cyan-500 to-indigo-600 px-4 py-2.5 text-sm font-semibold text-white"
 							>
-								Start a Project
+								Work With Us
 								<ArrowUpRight className="h-4 w-4" />
 							</Link>
 						</div>
