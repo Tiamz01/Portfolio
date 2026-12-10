@@ -4,6 +4,7 @@ export { default as ClientsTrust } from "./ClientsTrust";
 export { default as Capabilities } from "./Capabilities";
 export { default as VisionGoals } from "./VisionGoals";
 export { default as Portfolio } from "./Portfolio";
+export { default as ProjectsPage } from "./ProjectsPage";
 export { default as About } from "./About";
 export { default as Contact } from "./Contact";
 export { default as Footer } from "./Footer";

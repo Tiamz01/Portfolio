@@ -1,5 +1,5 @@
 import { Routes, Route } from "react-router-dom";
-import { Contact, Navbar, Footer, CompanyProfilePage } from "./component";
+import { Contact, Navbar, Footer, CompanyProfilePage, ProjectsPage } from "./component";
 import Home from "./component/Home.jsx";
 import { ThemeProvider } from "./utils/ThemeContext.jsx";
 
@@ -8,6 +8,7 @@ function App() {
 		<ThemeProvider>
 			<Routes>
 				<Route path="/" element={<Home />} />
+				<Route path="/projects" element={<ProjectsPage />} />
 				<Route path="/company-profile" element={<CompanyProfilePage />} />
 				<Route
 					path="/contact"

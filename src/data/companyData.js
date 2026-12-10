@@ -12,7 +12,7 @@ import sgilImg from "../assets/sgil.jpg";
 import sentinelImg from "../assets/sentinelpin.jpg";
 import lagosRiskImg from "../assets/lagos-risk.jpg";
 import tiamztechImg from "../assets/UI_screenshot.png";
-import psychedeliaImg from "../assets/psychedelia.png";
+import psychedeliaImg from "../assets/psychedelia.jpg";
 import astraImg from "../assets/astra.png";
 import vendotrakImg from "../assets/vendotrak.jpg";
 import communityplusImg from "../assets/communityplus.jpg";
@@ -21,14 +21,15 @@ import musicStoreBiImg from "../assets/musicstore-bi.jpg";
 export const COMPANY_INFO = {
 	legalName: "Noqtre Horizon Enterprises Limited",
 	shortName: "Noqtre Horizon",
-	division: "Technology • Sourcing & Procurement • E-Commerce • Commercial Ventures",
+	RC: "8861689",
+	division: "Digital & Technology • Sourcing & Procurement • E-Commerce • Commercial Ventures",
 	tagline:
 		"Multi-Sector Enterprise Delivering Digital Solutions, Global Sourcing, E-Commerce & Strategic Commerce.",
 	heroSummary:
 		"Noqtre Horizon Enterprises Limited partners with ambitious organizations to build custom business software, manage cross-border sourcing & procurement, operate Ranbeo e-commerce, and unlock scalable commercial opportunities.",
 	address: "44, Oguntolu Street, Onipanu, Shomolu, Lagos State, Nigeria",
 	phone: "+234 814 857 9864",
-	email: "contact@noqtrehorizon.com",
+	email: "noqtrehorizon@gmail.com",
 	leadName: "Ismail Tiamiyu",
 	leadTitle: "Founder / Head of Engineering & Business",
 	socials: {
@@ -457,22 +458,22 @@ export const PROJECTS = [
 	},
 	{
 		id: "psychedelia-platform",
-		title: "Psychedelia — Interactive EdTech & 3D Data Platform",
+		title: "Psychedelia — Elite Trading Mentorship & Market Platform",
 		category: "Flagship Platforms",
 		featured: false,
-		badge: "Live 3D WebGL App",
-		clientOrEntity: "Techriz / EdTech Platform",
+		badge: "Live Trading Platform",
+		clientOrEntity: "Techriz / Psychedelia Trading",
 		summary:
-			"Full-featured interactive web platform combining 3D WebGL data visuals, curriculum modules, certification tracks, and enrollment workflows.",
+			"High-impact trading mentorship and community web platform built for Techriz—featuring live market chart previews, structured trading curriculum, certification, testimonials, and member enrollment.",
 		problem:
-			"Technical education brands need modern, high-engagement digital experiences that convert visitors into enrolled students.",
+			"Modern trading mentorship brands need a high-converting, visually commanding platform that communicates strategy mastery, community trust, and seamless onboarding.",
 		architecture:
-			"Interactive web platform featuring 3D canvas rendering, smooth motion choreography, and responsive theme support.",
+			"Interactive 3D canvas web platform with dynamic market visuals, structured curriculum modules, certification views, and dark/light theme support.",
 		highlights: [
-			"Interactive 3D data-nebula hero and structured curriculum & certification modules",
-			"Production deployment live on Vercel",
+			"Ascend the Market Matrix hero with interactive 3D visuals, BTC/USD chart cards, and community enrollment flows",
+			"Complete curriculum, certification, and trader testimonial sections live on Vercel",
 		],
-		metrics: ["Live on Vercel", "3D WebGL Visuals", "Enrollment Flow"],
+		metrics: ["Live on Vercel", "Trading Mentorship", "3D Interactive UI"],
 		image: psychedeliaImg,
 		liveUrl: "https://pschedelia.vercel.app/",
 		repoUrl: "https://github.com/Tiamz01/psychedelia",

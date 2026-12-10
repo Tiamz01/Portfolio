@@ -20,7 +20,7 @@ const Home = () => {
 				<ClientsTrust />
 				<Capabilities />
 				<VisionGoals />
-				<Portfolio />
+				<Portfolio previewOnly />
 				<About />
 				<Contact />
 			</main>

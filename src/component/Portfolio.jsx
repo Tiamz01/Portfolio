@@ -1,19 +1,23 @@
 import React, { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowUpRight, ExternalLink, FileSearch } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ExternalLink, FileSearch } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
+import { Link } from "react-router-dom";
 import { PROJECTS, PROJECT_CATEGORIES } from "../data/companyData";
 import ProjectVisual from "./ProjectVisual";
 import ProjectModal from "./ProjectModal";
 
-const Portfolio = () => {
+const Portfolio = ({ previewOnly = false }) => {
 	const [activeCategory, setActiveCategory] = useState("All");
 	const [selectedProject, setSelectedProject] = useState(null);
 
-	const filteredProjects = useMemo(() => {
+	const displayedProjects = useMemo(() => {
+		if (previewOnly) {
+			return PROJECTS.slice(0, 3);
+		}
 		if (activeCategory === "All") return PROJECTS;
 		return PROJECTS.filter((proj) => proj.category === activeCategory);
-	}, [activeCategory]);
+	}, [activeCategory, previewOnly]);
 
 	return (
 		<section id="works" className="border-t border-slate-200 bg-slate-50 dark:border-slate-800/80 dark:bg-[#090E1A]">
@@ -27,7 +31,7 @@ const Portfolio = () => {
 				>
 					<div className="max-w-2xl">
 						<p className="text-xs font-mono uppercase tracking-widest text-sky-700 dark:text-cyan-400">
-							Handled Projects &amp; Case Studies
+							{previewOnly ? "Featured Case Studies" : "Complete Project Directory"}
 						</p>
 						<h2 className="mt-2 text-3xl font-bold tracking-tight text-[#0B1736] dark:text-white sm:text-4xl">
 							Systems Built Across Commerce, Sales Management, Logistics &amp; Data
@@ -37,41 +41,43 @@ const Portfolio = () => {
 						</p>
 					</div>
 
-					<div
-						className="flex flex-wrap gap-1.5 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-sm dark:border-slate-800 dark:bg-slate-950/70"
-						role="tablist"
-						aria-label="Filter projects by category"
-					>
-						{PROJECT_CATEGORIES.map((category) => {
-							const isActive = activeCategory === category;
-							return (
-								<button
-									key={category}
-									type="button"
-									onClick={() => setActiveCategory(category)}
-									className={`relative rounded-xl px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
-										isActive
-											? "text-white"
-											: "text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white"
-									}`}
-								>
-									{isActive && (
-										<motion.span
-											layoutId="categoryFilterPill"
-											transition={{ type: "spring", stiffness: 380, damping: 32 }}
-											className="absolute inset-0 rounded-xl bg-[#0B1736] shadow-md shadow-slate-900/15 dark:bg-gradient-to-r dark:from-cyan-500 dark:to-indigo-600 dark:shadow-cyan-500/20"
-										/>
-									)}
-									<span className="relative z-10">{category}</span>
-								</button>
-							);
-						})}
-					</div>
+					{!previewOnly && (
+						<div
+							className="flex flex-wrap gap-1.5 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-sm dark:border-slate-800 dark:bg-slate-950/70"
+							role="tablist"
+							aria-label="Filter projects by category"
+						>
+							{PROJECT_CATEGORIES.map((category) => {
+								const isActive = activeCategory === category;
+								return (
+									<button
+										key={category}
+										type="button"
+										onClick={() => setActiveCategory(category)}
+										className={`relative rounded-xl px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
+											isActive
+												? "text-white"
+												: "text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white"
+										}`}
+									>
+										{isActive && (
+											<motion.span
+												layoutId="categoryFilterPill"
+												transition={{ type: "spring", stiffness: 380, damping: 32 }}
+												className="absolute inset-0 rounded-xl bg-[#0B1736] shadow-md shadow-slate-900/15 dark:bg-gradient-to-r dark:from-cyan-500 dark:to-indigo-600 dark:shadow-cyan-500/20"
+											/>
+										)}
+										<span className="relative z-10">{category}</span>
+									</button>
+								);
+							})}
+						</div>
+					)}
 				</motion.div>
 
 				<motion.div layout className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
 					<AnimatePresence mode="popLayout">
-						{filteredProjects.map((project, index) => (
+						{displayedProjects.map((project, index) => (
 							<motion.article
 								layout
 								key={project.id}
@@ -165,6 +171,21 @@ const Portfolio = () => {
 						))}
 					</AnimatePresence>
 				</motion.div>
+
+				{previewOnly && (
+					<div className="mt-12 flex justify-center">
+						<Link
+							to="/projects"
+							className="group inline-flex items-center gap-3 rounded-2xl bg-[#0B1736] px-7 py-4 text-sm font-semibold text-white shadow-lg shadow-slate-900/15 hover:bg-[#142759] dark:bg-gradient-to-r dark:from-cyan-500 dark:to-indigo-600 dark:shadow-cyan-500/20 transition-all hover:-translate-y-0.5"
+						>
+							<span>See More Projects</span>
+							<span className="rounded-full bg-amber-400 px-2.5 py-0.5 text-xs font-mono font-bold text-slate-950">
+								All {PROJECTS.length}
+							</span>
+							<ArrowRight className="h-4 w-4 text-amber-400 dark:text-white transition-transform group-hover:translate-x-1" />
+						</Link>
+					</div>
+				)}
 			</div>
 
 			<ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
