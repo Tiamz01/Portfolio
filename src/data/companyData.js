@@ -188,7 +188,7 @@ export const COMPANY_PROFILE = {
 			name: "Olawale Hassan",
 			role: "Chief Technology Officer (CTO)",
 			initials: "OH",
-			photo: "/team/olawale.jpg",
+			photo: "/team/olawale.svg",
 			linkedin: null,
 			bio: "Oversees technical governance, systems reliability, cloud architecture, and end-to-end engineering execution across client software deployments and core platforms.",
 			accent: "bg-sky-700 text-white border-sky-400/50",
@@ -435,7 +435,7 @@ export const PROJECTS = [
 	},
 	{
 		id: "astra-mentorship",
-		title: "Astra — Trading Mentorship & Learning Platform",
+		title: "Astra, A Trading Mentorship & Learning Platform",
 		category: "Flagship Platforms",
 		featured: true,
 		badge: "Live Client Platform",
@@ -479,7 +479,7 @@ export const PROJECTS = [
 	},
 	{
 		id: "tiamztech-portal",
-		title: "TiamzTech — Engineering & Digital Solutions Showcase",
+		title: "TiamzTech — E-commerce, Engineering & Digital Solutions Showcase",
 		category: "Flagship Platforms",
 		featured: false,
 		badge: "Live Web Platform",

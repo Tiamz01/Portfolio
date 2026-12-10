@@ -12,7 +12,7 @@ const TeamAvatar = ({ member }) => {
 				src={member.photo}
 				alt={member.name}
 				onError={() => setImgError(true)}
-				className="h-16 w-16 rounded-2xl object-cover border border-slate-200 dark:border-slate-700 shrink-0"
+				className="h-16 w-16 rounded-2xl object-cover object-top border border-slate-200 dark:border-slate-700 shrink-0 shadow-sm"
 			/>
 		);
 	}

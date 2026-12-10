@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none">
+  <rect width="160" height="160" rx="28" fill="#EFF6FF"/>
+  <rect x="2" y="2" width="156" height="156" rx="26" stroke="#BFDBFE" stroke-width="4"/>
+  <circle cx="80" cy="58" r="26" fill="#1E3A8A" fill-opacity="0.85"/>
+  <path d="M34 134C34 108.595 54.5949 88 80 88C105.405 88 126 108.595 126 134" fill="#1E3A8A" fill-opacity="0.85"/>
+  <circle cx="128" cy="32" r="14" fill="#F59E0B"/>
+  <text x="128" y="36" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">CTO</text>
+</svg>
