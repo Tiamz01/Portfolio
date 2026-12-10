@@ -9,32 +9,55 @@ import ScrollReveal from "../utils/ScrollReveal";
 
 const Contact = ({ standalone = false }) => {
 	const formRef = useRef(null);
-	const [status, setStatus] = useState({ state: "idle", message: "" });
+	const [status, setStatus] = useState({ state: "idle", message: "", mailtoUrl: "" });
+
+	const buildMailtoFallback = (formEl) => {
+		const fd = new FormData(formEl);
+		const name = fd.get("name") || "";
+		const company = fd.get("company") || "N/A";
+		const email = fd.get("email") || "";
+		const subject = fd.get("subject") || "Project Inquiry";
+		const message = fd.get("message") || "";
+
+		const body = [
+			`Name: ${name}`,
+			`Company: ${company}`,
+			`Work Email: ${email}`,
+			"",
+			"Project Goals & Requirements:",
+			message,
+		].join("\n");
+
+		return `mailto:${COMPANY_INFO.email}?subject=${encodeURIComponent(
+			`[${subject}] Inquiry from ${name || "Website Visitor"}`
+		)}&body=${encodeURIComponent(body)}`;
+	};
 
 	const handleSubmit = async (e) => {
 		e.preventDefault();
 		if (!formRef.current) return;
 
-		setStatus({ state: "sending", message: "" });
+		setStatus({ state: "sending", message: "", mailtoUrl: "" });
 
 		try {
-			await emailjs.sendForm(
-				"service_f4t5cas",
-				"template_5kwrrtc",
-				formRef.current,
-				{ publicKey: "93QY13Zf4V-aPpkSR" }
-			);
+			await emailjs.sendForm("service_f4t5cas", "template_5kwrrtc", formRef.current, {
+				publicKey: "93QY13Zf4V-aPpkSR",
+			});
 			formRef.current.reset();
 			setStatus({
 				state: "success",
 				message:
 					"Your project inquiry has been sent to Noqtre Horizon Enterprises Limited. We will respond promptly.",
+				mailtoUrl: "",
 			});
 		} catch (err) {
+			console.error("EmailJS delivery failed:", err);
+			const mailtoUrl = buildMailtoFallback(formRef.current);
 			setStatus({
 				state: "error",
 				message:
-					"We could not send your message automatically right now. Please call +234 814 857 9864 or reach us directly.",
+					"Automatic form delivery is temporarily unavailable. Click below to send your pre-filled inquiry via your email app, or call +234 814 857 9864.",
+				mailtoUrl,
 			});
 		}
 	};
@@ -238,9 +261,20 @@ const Contact = ({ standalone = false }) => {
 							)}
 
 							{status.state === "error" && (
-								<div className="flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-sm text-amber-800 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-200">
-									<AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
-									<span>{status.message}</span>
+								<div className="space-y-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-200">
+									<div className="flex items-start gap-2.5">
+										<AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
+										<span>{status.message}</span>
+									</div>
+									{status.mailtoUrl && (
+										<a
+											href={status.mailtoUrl}
+											className="inline-flex items-center gap-2 rounded-lg bg-[#0B1736] px-4 py-2 text-xs font-semibold text-white hover:bg-[#142759] dark:bg-amber-400 dark:text-slate-950 dark:hover:bg-amber-300 transition-colors"
+										>
+											<Mail className="h-3.5 w-3.5" />
+											Send Directly to {COMPANY_INFO.email}
+										</a>
+									)}
 								</div>
 							)}
 
