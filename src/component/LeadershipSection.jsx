@@ -11,10 +11,10 @@ const LeadershipCard = ({ member, idx }) => {
 
 	return (
 		<ScrollReveal delay={idx * 0.1}>
-			<TiltCard maxTilt={7}>
+			<TiltCard maxTilt={8}>
 				<article
 					onClick={() => setIsExpanded((prev) => !prev)}
-					className="group relative h-[26rem] sm:h-[28rem] cursor-pointer overflow-hidden rounded-3xl border border-slate-200 bg-[#0B1736] shadow-lg transition-all duration-500 hover:border-amber-400/70 hover:shadow-2xl dark:border-slate-800"
+					className="card-elevated group relative h-[26rem] sm:h-[28rem] cursor-pointer overflow-hidden rounded-3xl border border-slate-200 bg-[#0B1736] transition-all duration-500 hover:border-amber-400/70 dark:border-slate-800"
 				>
 					{/* Full-bleed portrait */}
 					{member.photo && !imgError ? (

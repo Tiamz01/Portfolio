@@ -15,10 +15,13 @@ import { COMPANY_INFO, MARQUEE_CAPABILITIES } from "../data/companyData";
 import { useTheme } from "../utils/ThemeContext";
 import TiltCard from "../utils/TiltCard";
 import MagneticButton from "../utils/MagneticButton";
+import ranbeoLogo from "../assets/ranbeo-logo.png";
+import lagosStateLogo from "../assets/lagos-state-logo.png";
 
 const SPOTLIGHT_SYSTEMS = [
 	{
 		icon: Layers,
+		logo: ranbeoLogo,
 		name: "Ranbeo Commerce & CBM Logistics",
 		tag: "Live Platform",
 		detail: "Cross-border B2B/B2C trade, escrow accounting & dynamic Air/Sea CBM engine.",
@@ -46,6 +49,7 @@ const SPOTLIGHT_SYSTEMS = [
 	},
 	{
 		icon: Truck,
+		logo: lagosStateLogo,
 		name: "Lagos State Road & Flood Risk",
 		tag: "100m Grid",
 		detail: "Geospatial flood & road-corridor exposure intelligence across 20 Lagos LGAs.",
@@ -194,7 +198,7 @@ const Hero = () => {
 					>
 						<motion.div
 							variants={itemVariants}
-							className="gold-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-mono uppercase tracking-wider text-amber-800 dark:text-amber-200 backdrop-blur-md"
+							className="gold-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-mono uppercase tracking-wider text-amber-900 dark:text-amber-200 backdrop-blur-md shadow-md shadow-amber-900/10"
 						>
 							<span className="h-2 w-2 rounded-full bg-amber-500 animate-pulse" />
 							{COMPANY_INFO.legalName} • RC: {COMPANY_INFO.rcNumber}
@@ -202,7 +206,7 @@ const Hero = () => {
 
 						<motion.h1
 							variants={itemVariants}
-							className="mt-6 text-4xl font-extrabold tracking-tight text-[#0B1736] dark:text-white sm:text-5xl lg:text-6xl leading-[1.06]"
+							className="hero-text-shadow mt-6 text-4xl font-extrabold tracking-tight text-[#0B1736] dark:text-white sm:text-5xl lg:text-6xl leading-[1.06] drop-shadow-[0_4px_12px_rgba(11,23,54,0.16)] dark:drop-shadow-[0_6px_16px_rgba(0,0,0,0.75)]"
 						>
 							Building{" "}
 							<span className="gradient-headline">Digital Systems, Global Sourcing &amp; Commerce</span>{" "}
@@ -211,14 +215,14 @@ const Hero = () => {
 
 						<motion.p
 							variants={itemVariants}
-							className="mt-6 max-w-2xl text-base leading-relaxed text-slate-600 dark:text-slate-200 sm:text-lg"
+							className="hero-text-shadow mt-6 max-w-2xl text-base font-medium leading-relaxed text-slate-800 dark:text-slate-100 sm:text-lg"
 						>
 							{COMPANY_INFO.heroSummary}
 						</motion.p>
 
 						<motion.div
 							variants={itemVariants}
-							className="mt-6 grid gap-2.5 sm:grid-cols-2 max-w-xl text-sm font-medium text-slate-700 dark:text-slate-200"
+							className="mt-6 grid gap-2.5 sm:grid-cols-2 max-w-xl text-sm font-semibold text-slate-800 dark:text-slate-100"
 						>
 							{[
 								"Digital & Technological Solutions",
@@ -226,7 +230,10 @@ const Hero = () => {
 								"Ranbeo E-Commerce Operations",
 								"Open to Commercial Opportunities",
 							].map((point) => (
-								<div key={point} className="flex items-center gap-2">
+								<div
+									key={point}
+									className="flex items-center gap-2 rounded-xl border border-white/70 bg-white/75 px-3 py-2 shadow-sm shadow-slate-900/10 backdrop-blur-sm dark:border-slate-800/80 dark:bg-slate-900/65"
+								>
 									<CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
 									<span>{point}</span>
 								</div>
@@ -238,7 +245,7 @@ const Hero = () => {
 								<HashLink
 									to="/#works"
 									smooth
-									className="group inline-flex items-center gap-2 rounded-xl bg-[#0B1736] px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-slate-900/20 hover:bg-[#142759] dark:bg-gradient-to-r dark:from-cyan-500 dark:via-sky-500 dark:to-indigo-600 dark:shadow-cyan-500/25 transition-all"
+									className="group inline-flex items-center gap-2 rounded-xl bg-[#0B1736] px-6 py-3.5 text-sm font-semibold text-white shadow-xl shadow-slate-900/25 hover:bg-[#142759] dark:bg-gradient-to-r dark:from-cyan-500 dark:via-sky-500 dark:to-indigo-600 dark:shadow-cyan-500/25 transition-all"
 								>
 									Explore Our Portfolio
 									<ArrowRight className="h-4 w-4 text-amber-400 dark:text-white transition-transform group-hover:translate-x-1" />
@@ -249,7 +256,7 @@ const Hero = () => {
 								<HashLink
 									to="/#about-me"
 									smooth
-									className="inline-flex items-center gap-2 rounded-xl border border-amber-300 bg-white/90 px-6 py-3.5 text-sm font-semibold text-slate-900 shadow-sm backdrop-blur-md hover:border-amber-400 hover:bg-amber-50/70 dark:border-amber-400/40 dark:bg-slate-900/80 dark:text-amber-100 dark:hover:bg-slate-900 transition-all"
+									className="inline-flex items-center gap-2 rounded-xl border border-amber-300 bg-white/95 px-6 py-3.5 text-sm font-semibold text-slate-900 shadow-lg shadow-amber-900/10 backdrop-blur-md hover:border-amber-400 hover:bg-amber-50/80 dark:border-amber-400/40 dark:bg-slate-900/85 dark:text-amber-100 dark:hover:bg-slate-900 transition-all"
 								>
 									<Sparkles className="h-4 w-4 text-amber-500 dark:text-amber-400" />
 									Company Profile &amp; CAC
@@ -264,7 +271,7 @@ const Hero = () => {
 						animate={{ opacity: 1, x: 0 }}
 						transition={{ duration: 0.65, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
 					>
-						<TiltCard maxTilt={4}>
+						<TiltCard maxTilt={5}>
 							<div className="glass-panel rounded-2xl p-5 sm:p-6">
 								<div className="flex items-center justify-between border-b border-slate-200 pb-4 dark:border-slate-800">
 									<div>
@@ -284,18 +291,30 @@ const Hero = () => {
 									{SPOTLIGHT_SYSTEMS.map((item, idx) => {
 										const Icon = item.icon;
 										return (
-											<TiltCard key={item.name} maxTilt={5}>
+											<TiltCard key={item.name} maxTilt={6}>
 												<motion.div
 													initial={{ opacity: 0, y: 12 }}
 													animate={{ opacity: 1, y: 0 }}
 													transition={{ delay: 0.25 + idx * 0.08, duration: 0.4 }}
-													className="rounded-xl border border-slate-200/90 bg-white/85 p-3.5 hover:border-sky-300 dark:border-slate-800/90 dark:bg-slate-900/70 dark:hover:border-cyan-500/40 transition-colors"
+													className="card-elevated rounded-xl border border-slate-200/90 bg-white/95 p-3.5 hover:border-sky-300 dark:border-slate-800/90 dark:bg-slate-900/80 dark:hover:border-cyan-500/40 transition-colors"
 												>
 													<div className="flex items-start justify-between gap-3">
 														<div className="flex items-center gap-2.5">
-															<div className={`rounded-lg border p-2 ${item.accent}`}>
-																<Icon className="h-4 w-4" />
-															</div>
+															{item.logo ? (
+																<div
+																	className={`flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-lg border bg-white p-1 ${item.accent}`}
+																>
+																	<img
+																		src={item.logo}
+																		alt={`${item.name} logo`}
+																		className="h-full w-full object-contain"
+																	/>
+																</div>
+															) : (
+																<div className={`rounded-lg border p-2 ${item.accent}`}>
+																	<Icon className="h-4 w-4" />
+																</div>
+															)}
 															<h3 className="text-sm font-semibold text-slate-900 dark:text-white">
 																{item.name}
 															</h3>
@@ -336,8 +355,8 @@ const Hero = () => {
 					className="mt-14 grid grid-cols-2 gap-4 border-t border-slate-200/90 pt-8 sm:grid-cols-4 dark:border-slate-800/80"
 				>
 					{COMPANY_INFO.stats.map((stat) => (
-						<TiltCard key={stat.label} maxTilt={6}>
-							<div className="rounded-xl border border-slate-200 bg-white/90 px-4 py-3.5 shadow-sm dark:border-slate-800/80 dark:bg-slate-900/55 transition-colors h-full">
+						<TiltCard key={stat.label} maxTilt={7}>
+							<div className="card-elevated rounded-xl border border-slate-200 bg-white/95 px-4 py-3.5 dark:border-slate-800/80 dark:bg-slate-900/75 transition-colors h-full">
 								<div className="text-lg font-bold text-[#0B1736] dark:text-white sm:text-xl">
 									{stat.value}
 								</div>

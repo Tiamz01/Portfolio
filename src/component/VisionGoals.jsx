@@ -50,8 +50,8 @@ const VisionGoals = () => {
 				<div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
 					{VISION_GOALS.objectives.map((obj, idx) => (
 						<ScrollReveal key={obj.code} delay={idx * 0.07}>
-							<TiltCard maxTilt={7} className="h-full">
-								<div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 hover:border-sky-300 dark:border-slate-800 dark:bg-[#0C1323] dark:hover:border-cyan-500/40 transition-colors h-full">
+							<TiltCard maxTilt={8} className="h-full">
+								<div className="card-elevated rounded-2xl border border-slate-200 bg-white p-5 hover:border-sky-300 dark:border-slate-800 dark:bg-[#0C1323] dark:hover:border-cyan-500/40 transition-colors h-full">
 									<span className="font-mono text-xs font-bold text-amber-700 dark:text-amber-300">
 										{obj.code}
 									</span>

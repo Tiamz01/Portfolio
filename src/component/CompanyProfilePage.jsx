@@ -158,7 +158,7 @@ const CompanyProfilePage = () => {
 						{COMPANY_PROFILE.coreValues.map((val, idx) => (
 							<ScrollReveal key={val.title} delay={idx * 0.06}>
 								<TiltCard maxTilt={7} className="h-full">
-									<div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-[#0D1426] h-full">
+									<div className="card-elevated rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0D1426] h-full">
 										<Sparkles className="h-4 w-4 text-amber-600 dark:text-amber-400" />
 										<h4 className="mt-3 text-base font-bold text-[#0B1736] dark:text-white">
 											{val.title}
@@ -179,8 +179,8 @@ const CompanyProfilePage = () => {
 						<div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
 							{COMPANY_PROFILE.milestones.map((m, idx) => (
 								<ScrollReveal key={m.title} delay={idx * 0.06}>
-									<TiltCard maxTilt={6} className="h-full">
-										<div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-[#0D1426] h-full">
+									<TiltCard maxTilt={7} className="h-full">
+										<div className="card-elevated rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0D1426] h-full">
 											<span className="rounded-md bg-sky-50 border border-sky-200 px-2.5 py-1 text-[11px] font-mono text-sky-700 dark:bg-cyan-500/10 dark:border-cyan-500/30 dark:text-cyan-300">
 												{m.period}
 											</span>
@@ -217,7 +217,7 @@ const CompanyProfilePage = () => {
 
 						<div className="mt-10 grid gap-6 lg:grid-cols-12">
 							<ScrollReveal className="lg:col-span-5">
-								<TiltCard maxTilt={5} className="h-full">
+								<TiltCard maxTilt={6} className="h-full">
 									<div className="glass-panel rounded-2xl p-6 h-full">
 										<div className="flex items-center gap-2 text-xs font-mono uppercase text-emerald-700 dark:text-emerald-300">
 											<Users className="h-4 w-4" />
@@ -247,8 +247,8 @@ const CompanyProfilePage = () => {
 							<div className="lg:col-span-7 grid gap-4 sm:grid-cols-3">
 								{COMPANY_PROFILE.facilities.map((fac, idx) => (
 									<ScrollReveal key={fac.title} delay={idx * 0.06}>
-										<TiltCard maxTilt={6} className="h-full">
-											<div className="rounded-2xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-800 dark:bg-[#0D1426] h-full">
+										<TiltCard maxTilt={7} className="h-full">
+											<div className="card-elevated rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0D1426] h-full">
 												<div className="flex items-center gap-2 text-xs font-mono uppercase text-amber-700 dark:text-amber-300">
 													<MapPin className="h-4 w-4 shrink-0" />
 													Coverage
@@ -286,8 +286,8 @@ const CompanyProfilePage = () => {
 						<div className="grid gap-6 md:grid-cols-2">
 							{ENTERPRISE_SERVICES.map((svc, idx) => (
 								<ScrollReveal key={svc.id} delay={idx * 0.06}>
-									<TiltCard maxTilt={5} className="h-full">
-										<div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#0D1426] h-full">
+									<TiltCard maxTilt={6} className="h-full">
+										<div className="card-elevated rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-[#0D1426] h-full">
 											<span className="text-[11px] font-mono uppercase tracking-wider text-sky-700 dark:text-cyan-300">
 												{svc.badge}
 											</span>
@@ -311,8 +311,8 @@ const CompanyProfilePage = () => {
 								<div className="space-y-3">
 									{DELIVERY_STEPS.map((step, idx) => (
 										<ScrollReveal key={step.step} delay={idx * 0.05}>
-											<TiltCard maxTilt={4}>
-												<div className="flex gap-3.5 rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#0D1426]">
+											<TiltCard maxTilt={5}>
+												<div className="card-elevated flex gap-3.5 rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#0D1426]">
 													<span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#0B1736] font-mono text-xs font-bold text-amber-300">
 														{step.step}
 													</span>
@@ -338,8 +338,8 @@ const CompanyProfilePage = () => {
 								<div className="space-y-3">
 									{COMPANY_PROFILE.targetIndustries.map((ind, idx) => (
 										<ScrollReveal key={ind.sector} delay={idx * 0.05}>
-											<TiltCard maxTilt={4}>
-												<div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#0D1426]">
+											<TiltCard maxTilt={5}>
+												<div className="card-elevated rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#0D1426]">
 													<div className="flex items-center gap-2 text-sm font-bold text-[#0B1736] dark:text-white">
 														<Globe2 className="h-4 w-4 text-sky-600 dark:text-cyan-400" />
 														{ind.sector}
@@ -375,8 +375,8 @@ const CompanyProfilePage = () => {
 						<div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
 							{featuredCases.map((proj, idx) => (
 								<ScrollReveal key={proj.id} delay={idx * 0.05}>
-									<TiltCard maxTilt={5} className="h-full">
-										<div className="rounded-2xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-800 dark:bg-[#0D1426] h-full">
+									<TiltCard maxTilt={6} className="h-full">
+										<div className="card-elevated rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0D1426] h-full">
 											<span className="text-[11px] font-mono uppercase text-sky-700 dark:text-cyan-300">
 												{proj.badge}
 											</span>
@@ -406,13 +406,25 @@ const CompanyProfilePage = () => {
 						<div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
 							{CLIENTS.map((client, idx) => (
 								<ScrollReveal key={client.name} delay={idx * 0.04}>
-									<TiltCard maxTilt={5}>
-										<div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-[#0D1426]">
-											<div
-												className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border font-mono text-xs font-bold ${client.accent}`}
-											>
-												{client.initials}
-											</div>
+									<TiltCard maxTilt={6}>
+										<div className="card-elevated flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#0D1426]">
+											{client.logo ? (
+												<div
+													className={`flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border bg-white p-1 shadow-sm ${client.accent}`}
+												>
+													<img
+														src={client.logo}
+														alt={`${client.name} logo`}
+														className="h-full w-full object-contain"
+													/>
+												</div>
+											) : (
+												<div
+													className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border font-mono text-xs font-bold ${client.accent}`}
+												>
+													{client.initials}
+												</div>
+											)}
 											<div>
 												<div className="text-sm font-bold text-[#0B1736] dark:text-white">
 													{client.name}
@@ -442,8 +454,8 @@ const CompanyProfilePage = () => {
 							<div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
 								{COMPANY_PROFILE.governance.map((item, idx) => (
 									<ScrollReveal key={item.title} delay={idx * 0.05}>
-										<TiltCard maxTilt={5} className="h-full">
-											<div className="rounded-2xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-800 dark:bg-[#0D1426] h-full">
+										<TiltCard maxTilt={6} className="h-full">
+											<div className="card-elevated rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0D1426] h-full">
 												<ShieldCheck className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
 												<h4 className="mt-2.5 text-sm font-bold text-[#0B1736] dark:text-white">
 													{item.title}

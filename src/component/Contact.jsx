@@ -73,8 +73,8 @@ const Contact = ({ standalone = false }) => {
 							Horizon, our team is ready to connect.
 						</p>
 
-						<TiltCard maxTilt={5} className="mt-8">
-							<div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#0D1426]">
+						<TiltCard maxTilt={6} className="mt-8">
+							<div className="card-elevated space-y-4 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-[#0D1426]">
 								<div className="flex items-start gap-3">
 									<MapPin className="mt-0.5 h-5 w-5 shrink-0 text-sky-600 dark:text-cyan-400" />
 									<div>

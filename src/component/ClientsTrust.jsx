@@ -30,11 +30,25 @@ const ClientsTrust = () => {
 							<TiltCard maxTilt={7} className="h-full">
 								<div className="glass-panel rounded-2xl p-5 hover:border-amber-400/60 transition-all h-full">
 									<div className="flex items-center gap-3.5">
-										<div
-											className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border font-mono text-sm font-bold ${client.accent}`}
-										>
-											{client.initials}
-										</div>
+										{client.logo ? (
+											<div
+												className={`flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border bg-white p-1 shadow-sm ${
+													client.accent
+												}`}
+											>
+												<img
+													src={client.logo}
+													alt={`${client.name} logo`}
+													className="h-full w-full object-contain"
+												/>
+											</div>
+										) : (
+											<div
+												className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border font-mono text-sm font-bold ${client.accent}`}
+											>
+												{client.initials}
+											</div>
+										)}
 										<div>
 											<h3 className="text-base font-bold text-slate-900 dark:text-white">
 												{client.name}

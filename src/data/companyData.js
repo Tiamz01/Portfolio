@@ -17,6 +17,8 @@ import astraImg from "../assets/astra.png";
 import vendotrakImg from "../assets/vendotrak.jpg";
 import communityplusImg from "../assets/communityplus.jpg";
 import musicStoreBiImg from "../assets/musicstore-bi.jpg";
+import lagosStateLogo from "../assets/lagos-state-logo.png";
+import ranbeoLogo from "../assets/ranbeo-logo.png";
 
 export const COMPANY_INFO = {
 	legalName: "Noqtre Horizon Enterprises Limited",
@@ -59,6 +61,7 @@ export const CLIENTS = [
 	{
 		name: "Lagos State",
 		initials: "LS",
+		logo: lagosStateLogo,
 		sector: "Public Infrastructure & Geospatial",
 		engagement: "100m Flood & Road-Corridor Risk Mapping",
 		accent: "border-sky-200 bg-sky-50 text-sky-700 dark:border-cyan-500/30 dark:bg-cyan-500/10 dark:text-cyan-300",
@@ -87,6 +90,7 @@ export const CLIENTS = [
 	{
 		name: "Ranbeo",
 		initials: "RB",
+		logo: ranbeoLogo,
 		sector: "Cross-Border E-Commerce & Logistics",
 		engagement: "Flagship Trade & Dynamic CBM Platform",
 		accent: "border-amber-300 bg-amber-50 text-amber-800 dark:border-amber-400/40 dark:bg-amber-500/15 dark:text-amber-200",

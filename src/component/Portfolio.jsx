@@ -84,11 +84,11 @@ const Portfolio = ({ previewOnly = false }) => {
 								transition={{ duration: 0.35, delay: Math.min(index * 0.04, 0.24) }}
 								className="h-full"
 							>
-								<TiltCard maxTilt={6} className="h-full">
+								<TiltCard maxTilt={7} className="h-full">
 									<article
-										className={`group flex h-full flex-col overflow-hidden rounded-2xl border bg-white shadow-sm transition-all duration-300 hover:shadow-xl hover:border-sky-300 dark:bg-[#0D1426] dark:hover:border-cyan-500/50 ${
+										className={`card-elevated group flex h-full flex-col overflow-hidden rounded-2xl border bg-white transition-all duration-300 hover:border-sky-300 dark:bg-[#0D1426] dark:hover:border-cyan-500/50 ${
 											project.featured
-												? "border-amber-300 shadow-amber-900/5 dark:border-amber-400/35 dark:shadow-amber-950/20"
+												? "border-amber-300 dark:border-amber-400/35"
 												: "border-slate-200 dark:border-slate-800/90"
 										}`}
 									>

@@ -29,8 +29,8 @@ const About = () => {
 						</p>
 
 						<div className="mt-7 grid gap-4 sm:grid-cols-2">
-							<TiltCard maxTilt={6}>
-								<div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900/60 h-full">
+							<TiltCard maxTilt={7}>
+								<div className="card-elevated rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900/70 h-full">
 									<div className="flex items-center gap-2 text-xs font-mono uppercase text-emerald-700 dark:text-emerald-300">
 										<Building2 className="h-4 w-4" />
 										Corporate Office &amp; Hubs
@@ -46,8 +46,8 @@ const About = () => {
 								</div>
 							</TiltCard>
 
-							<TiltCard maxTilt={6}>
-								<div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900/60 h-full">
+							<TiltCard maxTilt={7}>
+								<div className="card-elevated rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900/70 h-full">
 									<div className="flex items-center gap-2 text-xs font-mono uppercase text-sky-700 dark:text-cyan-300">
 										<ShieldCheck className="h-4 w-4" />
 										CAC Registration (RC: {COMPANY_INFO.rcNumber})
@@ -64,7 +64,7 @@ const About = () => {
 							<MagneticButton>
 								<Link
 									to="/company-profile"
-									className="group inline-flex items-center gap-2 rounded-xl bg-[#0B1736] px-5 py-3 text-sm font-semibold text-white shadow-md hover:bg-[#142759] dark:bg-gradient-to-r dark:from-cyan-500 dark:to-indigo-600 transition-all"
+									className="group inline-flex items-center gap-2 rounded-xl bg-[#0B1736] px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-slate-900/20 hover:bg-[#142759] dark:bg-gradient-to-r dark:from-cyan-500 dark:to-indigo-600 transition-all"
 								>
 									View Full Company Profile
 									<ArrowRight className="h-4 w-4 text-amber-400 dark:text-white transition-transform group-hover:translate-x-1" />
@@ -86,8 +86,8 @@ const About = () => {
 						<div className="mt-6 space-y-4">
 							{DELIVERY_STEPS.map((item, idx) => (
 								<ScrollReveal key={item.step} delay={idx * 0.08}>
-									<TiltCard maxTilt={5}>
-										<div className="flex gap-4 rounded-xl border border-slate-200 bg-slate-50/70 p-4 hover:border-slate-300 dark:border-slate-800 dark:bg-[#0C1323] dark:hover:border-slate-700 transition-colors">
+									<TiltCard maxTilt={6}>
+										<div className="card-elevated flex gap-4 rounded-xl border border-slate-200 bg-white p-4 hover:border-sky-300 dark:border-slate-800 dark:bg-[#0C1323] dark:hover:border-slate-700 transition-colors">
 											<div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-sky-200 bg-sky-50 font-mono text-sm font-bold text-sky-700 dark:border-cyan-500/30 dark:bg-cyan-500/10 dark:text-cyan-300">
 												{item.step}
 											</div>
