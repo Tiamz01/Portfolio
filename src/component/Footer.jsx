@@ -17,11 +17,13 @@ const Footer = () => {
 						<BrandLogo className="h-12 w-12" showRc />
 						<div>
 							<div className="text-base font-bold text-white">{COMPANY_INFO.legalName}</div>
-							<p className="mt-0.5 text-xs font-medium text-amber-300/95">
+							<p className="mt-0.5 text-xs text-slate-300">
 								{COMPANY_INFO.division}
 							</p>
-							<p className="mt-1.5 text-xs text-slate-300">{COMPANY_INFO.address}</p>
-							<p className="mt-0.5 text-xs text-slate-300">{COMPANY_INFO.phone}</p>
+							<p className="mt-1 text-xs text-slate-300">{COMPANY_INFO.address}</p>
+							<p className="mt-0.5 text-xs text-slate-300">
+								{COMPANY_INFO.phone}
+							</p>
 						</div>
 					</div>
 

@@ -3,6 +3,9 @@ import { Building2 } from "lucide-react";
 import { CLIENTS } from "../data/companyData";
 import TiltCard from "../utils/TiltCard";
 import ScrollReveal from "../utils/ScrollReveal";
+import { getCardSurfaceClass } from "../utils/cardGradients";
+
+const CLIENT_GRADIENTS = { 0: "emerald", 5: "amber" };
 
 const ClientsTrust = () => {
 	return (
@@ -28,7 +31,13 @@ const ClientsTrust = () => {
 					{CLIENTS.map((client, idx) => (
 						<ScrollReveal key={client.name} delay={idx * 0.06}>
 							<TiltCard maxTilt={7} className="h-full">
-								<div className="glass-panel rounded-2xl p-5 hover:border-amber-400/60 transition-all h-full">
+								<div
+									className={`card-elevated rounded-2xl border p-5 hover:border-amber-400/60 transition-all h-full ${getCardSurfaceClass(
+										idx,
+										CLIENT_GRADIENTS,
+										"glass-panel"
+									)}`}
+								>
 									<div className="flex items-center gap-3.5">
 										{client.logo ? (
 											<div

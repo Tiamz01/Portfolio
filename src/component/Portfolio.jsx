@@ -9,6 +9,17 @@ import ProjectModal from "./ProjectModal";
 import TiltCard from "../utils/TiltCard";
 import MagneticButton from "../utils/MagneticButton";
 import ScrollReveal from "../utils/ScrollReveal";
+import { getCardSurfaceClass } from "../utils/cardGradients";
+
+const PROJECT_GRADIENTS = {
+	0: "amber",
+	2: "indigo",
+	4: "emerald",
+	6: "sky",
+	9: "amber",
+	12: "emerald",
+	14: "indigo",
+};
 
 const Portfolio = ({ previewOnly = false }) => {
 	const [activeCategory, setActiveCategory] = useState("All");
@@ -86,11 +97,13 @@ const Portfolio = ({ previewOnly = false }) => {
 							>
 								<TiltCard maxTilt={7} className="h-full">
 									<article
-										className={`card-elevated group flex h-full flex-col overflow-hidden rounded-2xl border bg-white transition-all duration-300 hover:border-sky-300 dark:bg-[#0D1426] dark:hover:border-cyan-500/50 ${
+										className={`card-elevated group flex h-full flex-col overflow-hidden rounded-2xl border transition-all duration-300 hover:border-sky-300 dark:hover:border-cyan-500/50 ${getCardSurfaceClass(
+											index,
+											PROJECT_GRADIENTS,
 											project.featured
-												? "border-amber-300 dark:border-amber-400/35"
-												: "border-slate-200 dark:border-slate-800/90"
-										}`}
+												? "border-amber-300 bg-white dark:border-amber-400/35 dark:bg-[#0D1426]"
+												: "border-slate-200 bg-white dark:border-slate-800/90 dark:bg-[#0D1426]"
+										)}`}
 									>
 										<div onClick={() => setSelectedProject(project)} className="cursor-pointer">
 											<ProjectVisual project={project} heightClass="h-52" />

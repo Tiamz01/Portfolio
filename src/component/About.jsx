@@ -7,6 +7,9 @@ import CertificateShowcase from "./CertificateShowcase";
 import TiltCard from "../utils/TiltCard";
 import MagneticButton from "../utils/MagneticButton";
 import ScrollReveal from "../utils/ScrollReveal";
+import { getCardSurfaceClass } from "../utils/cardGradients";
+
+const STEP_GRADIENTS = { 0: "sky", 2: "emerald" };
 
 const About = () => {
 	return (
@@ -87,7 +90,13 @@ const About = () => {
 							{DELIVERY_STEPS.map((item, idx) => (
 								<ScrollReveal key={item.step} delay={idx * 0.08}>
 									<TiltCard maxTilt={6}>
-										<div className="card-elevated flex gap-4 rounded-xl border border-slate-200 bg-white p-4 hover:border-sky-300 dark:border-slate-800 dark:bg-[#0C1323] dark:hover:border-slate-700 transition-colors">
+										<div
+											className={`card-elevated flex gap-4 rounded-xl border p-4 hover:border-sky-300 dark:hover:border-slate-700 transition-colors ${getCardSurfaceClass(
+												idx,
+												STEP_GRADIENTS,
+												"border-slate-200 bg-white dark:border-slate-800 dark:bg-[#0C1323]"
+											)}`}
+										>
 											<div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-sky-200 bg-sky-50 font-mono text-sm font-bold text-sky-700 dark:border-cyan-500/30 dark:bg-cyan-500/10 dark:text-cyan-300">
 												{item.step}
 											</div>

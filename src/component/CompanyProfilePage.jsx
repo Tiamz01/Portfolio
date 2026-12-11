@@ -22,6 +22,7 @@ import CertificateShowcase from "./CertificateShowcase";
 import TiltCard from "../utils/TiltCard";
 import MagneticButton from "../utils/MagneticButton";
 import ScrollReveal from "../utils/ScrollReveal";
+import { getCardSurfaceClass } from "../utils/cardGradients";
 import {
 	CLIENTS,
 	COMPANY_INFO,
@@ -158,7 +159,13 @@ const CompanyProfilePage = () => {
 						{COMPANY_PROFILE.coreValues.map((val, idx) => (
 							<ScrollReveal key={val.title} delay={idx * 0.06}>
 								<TiltCard maxTilt={7} className="h-full">
-									<div className="card-elevated rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0D1426] h-full">
+									<div
+										className={`card-elevated rounded-2xl border p-5 h-full ${getCardSurfaceClass(
+											idx,
+											{ 0: "amber", 2: "sky" },
+											"border-slate-200 bg-white dark:border-slate-800 dark:bg-[#0D1426]"
+										)}`}
+									>
 										<Sparkles className="h-4 w-4 text-amber-600 dark:text-amber-400" />
 										<h4 className="mt-3 text-base font-bold text-[#0B1736] dark:text-white">
 											{val.title}
@@ -248,7 +255,13 @@ const CompanyProfilePage = () => {
 								{COMPANY_PROFILE.facilities.map((fac, idx) => (
 									<ScrollReveal key={fac.title} delay={idx * 0.06}>
 										<TiltCard maxTilt={7} className="h-full">
-											<div className="card-elevated rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0D1426] h-full">
+											<div
+												className={`card-elevated rounded-2xl border p-5 h-full ${getCardSurfaceClass(
+													idx,
+													{ 0: "emerald", 2: "amber" },
+													"border-slate-200 bg-white dark:border-slate-800 dark:bg-[#0D1426]"
+												)}`}
+											>
 												<div className="flex items-center gap-2 text-xs font-mono uppercase text-amber-700 dark:text-amber-300">
 													<MapPin className="h-4 w-4 shrink-0" />
 													Coverage
@@ -287,7 +300,13 @@ const CompanyProfilePage = () => {
 							{ENTERPRISE_SERVICES.map((svc, idx) => (
 								<ScrollReveal key={svc.id} delay={idx * 0.06}>
 									<TiltCard maxTilt={6} className="h-full">
-										<div className="card-elevated rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-[#0D1426] h-full">
+										<div
+											className={`card-elevated rounded-2xl border p-6 h-full ${getCardSurfaceClass(
+												idx,
+												{ 0: "sky", 2: "emerald" },
+												"border-slate-200 bg-white dark:border-slate-800 dark:bg-[#0D1426]"
+											)}`}
+										>
 											<span className="text-[11px] font-mono uppercase tracking-wider text-sky-700 dark:text-cyan-300">
 												{svc.badge}
 											</span>
@@ -376,7 +395,13 @@ const CompanyProfilePage = () => {
 							{featuredCases.map((proj, idx) => (
 								<ScrollReveal key={proj.id} delay={idx * 0.05}>
 									<TiltCard maxTilt={6} className="h-full">
-										<div className="card-elevated rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#0D1426] h-full">
+										<div
+											className={`card-elevated rounded-2xl border p-5 h-full ${getCardSurfaceClass(
+												idx,
+												{ 0: "amber", 2: "indigo" },
+												"border-slate-200 bg-white dark:border-slate-800 dark:bg-[#0D1426]"
+											)}`}
+										>
 											<span className="text-[11px] font-mono uppercase text-sky-700 dark:text-cyan-300">
 												{proj.badge}
 											</span>

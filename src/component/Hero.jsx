@@ -15,6 +15,7 @@ import { COMPANY_INFO, MARQUEE_CAPABILITIES } from "../data/companyData";
 import { useTheme } from "../utils/ThemeContext";
 import TiltCard from "../utils/TiltCard";
 import MagneticButton from "../utils/MagneticButton";
+import { getCardSurfaceClass } from "../utils/cardGradients";
 import ranbeoLogo from "../assets/ranbeo-logo.png";
 import lagosStateLogo from "../assets/lagos-state-logo.png";
 
@@ -296,7 +297,11 @@ const Hero = () => {
 													initial={{ opacity: 0, y: 12 }}
 													animate={{ opacity: 1, y: 0 }}
 													transition={{ delay: 0.25 + idx * 0.08, duration: 0.4 }}
-													className="card-elevated rounded-xl border border-slate-200/90 bg-white/95 p-3.5 hover:border-sky-300 dark:border-slate-800/90 dark:bg-slate-900/80 dark:hover:border-cyan-500/40 transition-colors"
+													className={`card-elevated rounded-xl border p-3.5 hover:border-sky-300 dark:hover:border-cyan-500/40 transition-colors ${getCardSurfaceClass(
+														idx,
+														{ 0: "amber", 2: "indigo" },
+														"border-slate-200/90 bg-white/95 dark:border-slate-800/90 dark:bg-slate-900/80"
+													)}`}
 												>
 													<div className="flex items-start justify-between gap-3">
 														<div className="flex items-center gap-2.5">
@@ -354,9 +359,15 @@ const Hero = () => {
 					transition={{ delay: 0.45, duration: 0.5 }}
 					className="mt-14 grid grid-cols-2 gap-4 border-t border-slate-200/90 pt-8 sm:grid-cols-4 dark:border-slate-800/80"
 				>
-					{COMPANY_INFO.stats.map((stat) => (
+					{COMPANY_INFO.stats.map((stat, idx) => (
 						<TiltCard key={stat.label} maxTilt={7}>
-							<div className="card-elevated rounded-xl border border-slate-200 bg-white/95 px-4 py-3.5 dark:border-slate-800/80 dark:bg-slate-900/75 transition-colors h-full">
+							<div
+								className={`card-elevated rounded-xl border px-4 py-3.5 transition-colors h-full ${getCardSurfaceClass(
+									idx,
+									{ 0: "sky", 2: "amber" },
+									"border-slate-200 bg-white/95 dark:border-slate-800/80 dark:bg-slate-900/75"
+								)}`}
+							>
 								<div className="text-lg font-bold text-[#0B1736] dark:text-white sm:text-xl">
 									{stat.value}
 								</div>

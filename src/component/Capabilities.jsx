@@ -3,6 +3,9 @@ import { Code2, Globe2, ShoppingBag, Handshake, Check } from "lucide-react";
 import { ENTERPRISE_SERVICES } from "../data/companyData";
 import TiltCard from "../utils/TiltCard";
 import ScrollReveal from "../utils/ScrollReveal";
+import { getCardSurfaceClass } from "../utils/cardGradients";
+
+const SERVICE_GRADIENTS = { 0: "sky", 2: "emerald" };
 
 const PILLAR_ICONS = {
 	"digital-tech": Code2,
@@ -65,7 +68,11 @@ const Capabilities = () => {
 							<ScrollReveal key={service.id} delay={index * 0.08}>
 								<TiltCard maxTilt={5} className="h-full">
 									<div
-										className={`glass-panel rounded-2xl p-6 sm:p-7 transition-all duration-300 h-full ${style.hover}`}
+										className={`card-elevated rounded-2xl border p-6 sm:p-7 transition-all duration-300 h-full ${getCardSurfaceClass(
+											index,
+											SERVICE_GRADIENTS,
+											"glass-panel"
+										)} ${style.hover}`}
 									>
 										<div className="flex items-center justify-between gap-4">
 											<span className={`text-[11px] font-mono uppercase tracking-wider ${style.badge}`}>

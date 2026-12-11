@@ -3,6 +3,9 @@ import { Compass, Target } from "lucide-react";
 import { VISION_GOALS } from "../data/companyData";
 import TiltCard from "../utils/TiltCard";
 import ScrollReveal from "../utils/ScrollReveal";
+import { getCardSurfaceClass } from "../utils/cardGradients";
+
+const OBJECTIVE_GRADIENTS = { 0: "sky", 2: "amber" };
 
 const VisionGoals = () => {
 	return (
@@ -51,7 +54,13 @@ const VisionGoals = () => {
 					{VISION_GOALS.objectives.map((obj, idx) => (
 						<ScrollReveal key={obj.code} delay={idx * 0.07}>
 							<TiltCard maxTilt={8} className="h-full">
-								<div className="card-elevated rounded-2xl border border-slate-200 bg-white p-5 hover:border-sky-300 dark:border-slate-800 dark:bg-[#0C1323] dark:hover:border-cyan-500/40 transition-colors h-full">
+								<div
+									className={`card-elevated rounded-2xl border p-5 hover:border-sky-300 dark:hover:border-cyan-500/40 transition-colors h-full ${getCardSurfaceClass(
+										idx,
+										OBJECTIVE_GRADIENTS,
+										"border-slate-200 bg-white dark:border-slate-800 dark:bg-[#0C1323]"
+									)}`}
+								>
 									<span className="font-mono text-xs font-bold text-amber-700 dark:text-amber-300">
 										{obj.code}
 									</span>
